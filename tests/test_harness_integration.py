@@ -138,3 +138,19 @@ def test_integrity_check_detects_modified_guardrails(tmp_path, monkeypatch):
 
 def test_repo_guardrails_match_lockfile():
     assert integrity.check() == (True, [])
+
+
+def test_restart_mid_day_with_open_positions_does_not_fake_a_mismatch(tmp_path):
+    book = tmp_path / "book.json"
+    clock = SimClock(datetime.combine(DAY, time(10, 30), ET))
+    from harness.executor import DryRunExecutor
+    from harness.guardrails import Gate
+    from conftest import mk_account, mk_order, mk_quote
+    from harness.models import NewsVerdict
+    gate = Gate(clock=clock, session_for=lambda t: market_session(t.date()), account=mk_account,
+                quote=lambda s: mk_quote(timestamp=clock.now()), news=lambda s: NewsVerdict(s, "ok", (), clock.now()))
+    ex = DryRunExecutor(gate.issue_verifier(), clock, book_path=book)
+    _, ap = gate.review(mk_order())
+    assert ex.execute(ap, mk_quote(timestamp=clock.now())).status == "filled"
+    ex2 = DryRunExecutor(None, clock, book_path=book)   # "restart"
+    assert ex2.positions() == {"ABCD": 0.49}

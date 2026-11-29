@@ -15,7 +15,11 @@ broker.
 """
 from __future__ import annotations
 
+import json
+import os
+import tempfile
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Optional
 
 from . import rules
@@ -51,9 +55,22 @@ class CostModel:
 class DryRunExecutor:
     mode = "dry_run"
 
-    def __init__(self, verifier: ApprovalVerifier, clock, costs: CostModel = CostModel()):
+    def __init__(self, verifier: ApprovalVerifier, clock, costs: CostModel = CostModel(),
+                 book_path: Optional[Path] = None):
         self._verifier, self._clock, self.costs = verifier, clock, costs
+        self.book_path = Path(book_path) if book_path else None
         self.book: dict[str, float] = {}
+        if self.book_path and self.book_path.exists():
+            self.book = {k: float(v) for k, v in json.loads(self.book_path.read_text()).items()}
+
+    def _save(self) -> None:
+        if not self.book_path:
+            return
+        self.book_path.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=self.book_path.parent, prefix=".book")
+        with os.fdopen(fd, "w") as f:
+            json.dump(self.positions(), f)
+        os.replace(tmp, self.book_path)
 
     def positions(self) -> dict[str, float]:
         return {k: v for k, v in self.book.items() if v > 1e-9}
@@ -89,6 +106,7 @@ class DryRunExecutor:
             return ExecResult("rejected", reason="broker_side_insufficient_position")
         fees = self.costs.fees(o.side, o.qty, px)
         self.book[o.symbol] = self.book.get(o.symbol, 0.0) + (o.qty if o.side == Side.BUY else -o.qty)
+        self._save()
         return ExecResult("filled", Fill(o.symbol, o.side, o.qty, round(px, 6), fees, now,
                                          o.client_id, o.intent))
 
@@ -102,9 +120,10 @@ class LiveExecutor:
             "codebase. Do not implement one until the account owner explicitly approves.")
 
 
-def make_executor(live: bool, verifier: ApprovalVerifier, clock, costs: CostModel = CostModel()):
+def make_executor(live: bool, verifier: ApprovalVerifier, clock, costs: CostModel = CostModel(),
+                  book_path: Optional[Path] = None):
     if live:
         if not LIVE_TRADING_ENABLED:
             raise RuntimeError("--live requested but LIVE_TRADING_ENABLED is False (Phase 1).")
         return LiveExecutor(verifier, clock)
-    return DryRunExecutor(verifier, clock, costs)
+    return DryRunExecutor(verifier, clock, costs, book_path)

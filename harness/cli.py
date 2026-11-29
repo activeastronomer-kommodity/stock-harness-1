@@ -55,7 +55,8 @@ def cmd_run(a) -> int:
     nf = NewsFilter(news=YahooNews(), filings=SecFilings(ua), earnings=YahooEarnings(),
                     catalysts=CsvCatalysts(a.catalysts), clock=clock, health=health, logger=log)
     h = Harness(clock=clock, market=YahooMarketData(etf_watchlist=a.etf), news_filter=nf, ledger=ledger,
-                logger=log, health=health, costs=costs, live=a.live, whole_shares=a.whole_shares)
+                logger=log, health=health, costs=costs, live=a.live, whole_shares=a.whole_shares,
+                book_path=sd / "dryrun_broker_book.json")
     session = h.run_day()
     if session is None:
         print("Market not open today (or already closed).")
@@ -91,7 +92,7 @@ def cmd_simulate(a) -> int:
         nf = NewsFilter(news=news, filings=filings, earnings=earn, catalysts=CsvCatalysts(a.catalysts),
                         clock=clock, health=health, logger=log)
         h = Harness(clock=clock, market=market, news_filter=nf, ledger=ledger, logger=log, health=health,
-                    costs=CostModel(slippage_pct=a.slippage_pct))
+                    costs=CostModel(slippage_pct=a.slippage_pct), book_path=out / "dryrun_broker_book.json")
         session = h.run_day()
         rep = build_report(ledger, logp, d.isoformat(), market.spy_price())
         print(render_markdown(rep))

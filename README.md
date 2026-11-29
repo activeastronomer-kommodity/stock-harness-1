@@ -78,3 +78,10 @@ Run `run` once per trading day, for example from cron at 09:25 ET. It waits for 
 * SEC/FINRA fee rates in `CostModel` are assumptions. Check the current rates.
 * The tamper protection is a hash lock plus signed approvals. It stops accidental or agent edits only if the agent has no shell access to this checkout. For real isolation, run any LLM agent as a different OS user with read-only access to `harness/` and the lockfile.
 * The calendar covers 2026–2027 only and refuses other years. Verify the dates against nyse.com.
+
+## Daily cloud run
+
+`scripts/daily_dryrun.sh` runs one dry-run day. It restores state (ledger, simulated broker
+book, logs, reports) from the `dryrun-state` branch and pushes it back on exit, so
+P&L, weekly baselines and halts carry over between fresh cloud containers. A scheduled
+Claude Code session runs it at 09:12 ET on weekdays. On holidays it exits immediately.

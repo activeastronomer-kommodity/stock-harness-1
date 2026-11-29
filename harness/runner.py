@@ -21,7 +21,7 @@ FLATTEN_HALTS = {"daily_loss", "weekly_loss", "account_equity"}
 class Harness:
     def __init__(self, *, clock, market, news_filter, ledger, logger, health,
                  costs: CostModel = CostModel(), live: bool = False, whole_shares: bool = False,
-                 scan_interval: int = 60, monitor_interval: int = 10):
+                 scan_interval: int = 60, monitor_interval: int = 10, book_path=None):
         self.clock, self.market, self.news = clock, market, news_filter
         self.ledger, self.log, self.health, self.costs = ledger, logger, health, costs
         self.scan_interval, self.monitor_interval = scan_interval, monitor_interval
@@ -30,7 +30,7 @@ class Harness:
         self.gate = Gate(clock=clock, session_for=lambda t: market_session(t.date()),
                          account=lambda: ledger.snapshot(health),
                          quote=lambda s: self.quotes.get(s), news=news_filter.latest)
-        self.executor = make_executor(live, self.gate.issue_verifier(), clock, costs)
+        self.executor = make_executor(live, self.gate.issue_verifier(), clock, costs, book_path)
         self.strategy = RuleStrategy(costs.slippage_pct, whole_shares)
         self.stopped_reason: str | None = None
         self.cooldown: dict[str, datetime] = {}   # symbol -> no retry before (after a rejection)
