@@ -201,6 +201,8 @@ def evaluate(order: OrderRequest, ctx: GuardContext) -> Decision:
             v.append("stale_quote")
         if q.market_state != "REGULAR":
             v.append("not_regular_session")
+        if q.synthetic_book:
+            v.append("synthetic_quote_not_tradable_for_entry")
         v.extend(universe_violations(q))
         if _finite_pos(order.limit_price) and order.limit_price < rules.MIN_PRICE:
             v.append("price_below_min")

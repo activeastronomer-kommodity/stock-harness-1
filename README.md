@@ -71,6 +71,7 @@ Run `run` once per trading day, for example from cron at 09:25 ET. It waits for 
 
 ## Known limits
 
+* **Open positions are priced from Yahoo's chart endpoint**, because the per-ticker quote endpoint returns 401 "Invalid Crumb" from cloud IPs. The chart endpoint has no bid/ask, so exits use an estimated book (last ±0.15%), flagged `synthetic_book`. Guardrails and the executor refuse any *entry* on such a quote. Entries still need the screener's real bid/ask.
 * **Yahoo data is unofficial.** The yfinance adapter is unit-tested for parsing but was **not run against live Yahoo here** because the build sandbox's network blocks it. Run `python -m harness run` on a market day and read the log before trusting it. Yahoo bid/ask can be single-venue or zero. Zero is rejected.
 * **No free FDA calendar exists.** `data/catalysts.csv` is maintained by hand. News keywords (PDUFA, adcom, topline, ...) are a backstop.
 * Keyword news classification is crude and will produce false blocks. That is acceptable for a filter.

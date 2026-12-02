@@ -34,6 +34,9 @@ class Quote:
     timestamp: datetime          # tz-aware
     currency: str = "USD"
     market_state: str = "REGULAR"
+    # True when bid/ask are estimated from the last price (no real book).
+    # Good enough to simulate exits; guardrails refuse entries on it.
+    synthetic_book: bool = False
 
     @property
     def change_pct(self) -> float:

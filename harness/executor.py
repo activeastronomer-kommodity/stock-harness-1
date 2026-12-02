@@ -87,6 +87,8 @@ class DryRunExecutor:
             return ExecResult("rejected", reason="stale_quote_at_execution")
         slip = self.costs.slippage_pct / 100.0
 
+        if o.side == Side.BUY and quote.synthetic_book:
+            return ExecResult("rejected", reason="synthetic_quote_buy")
         if o.side == Side.BUY and o.order_type == "LIMIT":
             if not quote.ask > 0 or quote.ask > o.limit_price:
                 return ExecResult("not_filled", reason="ask above limit (IOC cancelled)")

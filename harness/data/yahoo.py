@@ -72,6 +72,60 @@ def quote_from_yahoo(d: dict, vwap: Optional[float]) -> Quote:
         market_state=(d.get("marketState") or "").upper())
 
 
+SYNTHETIC_HALF_SPREAD_PCT = 0.15   # assumed half-spread when only a last price exists
+
+
+def _to_et(t) -> datetime:
+    if isinstance(t, (int, float)):
+        return datetime.fromtimestamp(t, timezone.utc).astimezone(ET)
+    if hasattr(t, "to_pydatetime"):
+        t = t.to_pydatetime()
+    if isinstance(t, datetime):
+        return (t if t.tzinfo else t.replace(tzinfo=timezone.utc)).astimezone(ET)
+    raise DataError(f"bad timestamp {t!r}")
+
+
+def chart_quote(symbol: str) -> Quote:
+    """Quote from Yahoo's chart endpoint, which needs no crumb/cookie and has
+    kept working when the quote/quoteSummary endpoints return 401. It has no
+    bid/ask, so the book is synthetic (last +/- SYNTHETIC_HALF_SPREAD_PCT)."""
+    yf = _yf()
+
+    def fetch():
+        t = yf.Ticker(symbol)
+        bars = t.history(period="1d", interval="1m", prepost=False, auto_adjust=False)
+        meta = t.get_history_metadata() if hasattr(t, "get_history_metadata") else t.history_metadata
+        return bars, meta or {}
+    bars, m = _retry(fetch, f"yahoo chart {symbol}")
+    price, prev = _f(m, "regularMarketPrice"), _f(m, "chartPreviousClose", "previousClose")
+    if price is None or prev is None or m.get("regularMarketTime") is None:
+        raise DataError(f"incomplete chart quote for {symbol}")
+    ts = _to_et(m["regularMarketTime"])
+    vwap, vol = None, _f(m, "regularMarketVolume")
+    try:
+        b = bars.dropna()
+        if len(b) and float(b["Volume"].sum()) > 0:
+            tp = (b["High"] + b["Low"] + b["Close"]) / 3.0
+            vwap = float((tp * b["Volume"]).sum() / b["Volume"].sum())
+            vol = vol or float(b["Volume"].sum())
+    except Exception:
+        pass
+    state = "CLOSED"
+    try:
+        reg = m["currentTradingPeriod"]["regular"]
+        now = datetime.now(timezone.utc)
+        if _to_et(reg["start"]) <= now < _to_et(reg["end"]):
+            state = "REGULAR"
+    except Exception:
+        pass
+    h = price * SYNTHETIC_HALF_SPREAD_PCT / 100
+    return Quote(symbol=symbol.upper(), price=price, bid=round(price - h, 4), ask=round(price + h, 4),
+                 prev_close=prev, day_volume=vol or 0.0, avg_volume=0.0, market_cap=None,
+                 exchange=(m.get("exchangeName") or "").upper(),
+                 quote_type=(m.get("instrumentType") or "").upper(), vwap=vwap, timestamp=ts,
+                 currency=(m.get("currency") or "").upper(), market_state=state, synthetic_book=True)
+
+
 class YahooMarketData:
     def __init__(self, screener: str = "day_gainers", count: int = 100, etf_watchlist: Iterable[str] = ()):
         self.screener, self.count = screener, count
@@ -119,16 +173,11 @@ class YahooMarketData:
         return info
 
     def quotes(self, symbols: Iterable[str]) -> dict[str, Quote]:
-        symbols = [s.upper() for s in symbols]
-        infos = {s: self._info(s) for s in symbols}
-        vw = self._vwaps(symbols)
-        return {s: quote_from_yahoo(d, vw.get(s)) for s, d in infos.items()}
+        """Used for open positions (monitoring/exits) only: chart endpoint."""
+        return {s.upper(): chart_quote(s.upper()) for s in symbols}
 
     def spy_price(self) -> float:
-        p = _f(self._info("SPY"), "regularMarketPrice", "currentPrice")
-        if p is None:
-            raise DataError("no SPY price")
-        return p
+        return chart_quote("SPY").price
 
 
 class YahooNews:

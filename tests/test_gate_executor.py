@@ -108,3 +108,10 @@ def test_live_mode_off_by_default_and_cannot_be_enabled():
     with pytest.raises(RuntimeError):
         LiveExecutor()
     assert make_executor(False, gate.issue_verifier(), clock).mode == "dry_run"
+
+
+def test_executor_refuses_buy_on_synthetic_quote():
+    clock, gate, ex = setup()
+    _, ap = gate.review(mk_order())
+    r = ex.execute(ap, mk_quote(timestamp=clock.now(), synthetic_book=True))
+    assert r.status == "rejected" and r.reason == "synthetic_quote_buy"

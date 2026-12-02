@@ -286,3 +286,7 @@ def test_unknown_intent():
 def test_rules_are_read_only():
     with pytest.raises(TypeError):
         rules.RULES["MAX_NOTIONAL_PER_TRADE"] = 1000
+
+
+def test_synthetic_book_quote_cannot_be_used_for_entry():
+    rejects(mk_order(), mk_ctx(quote=mk_quote(synthetic_book=True)), "synthetic_quote_not_tradable_for_entry")
