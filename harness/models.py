@@ -37,6 +37,7 @@ class Quote:
     # True when bid/ask are estimated from the last price (no real book).
     # Good enough to simulate exits; guardrails refuse entries on it.
     synthetic_book: bool = False
+    name: str = ""                # company/fund short name (for news relevance)
 
     @property
     def change_pct(self) -> float:

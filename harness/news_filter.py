@@ -53,6 +53,20 @@ BLOCK_8K_ITEMS = {"1.03": "bankruptcy", "2.02": "earnings results", "2.04": "deb
                   "4.02": "non-reliance on financials", "5.02": "officer/director change"}
 
 
+_NAME_STOP = {"inc", "corp", "corporation", "co", "company", "ltd", "plc", "holdings", "group", "the",
+              "class", "common", "stock", "shares", "technologies", "technology", "systems", "and", "&"}
+
+
+def _relevance_rx(symbol: str, name: str) -> re.Pattern:
+    """Matches the ticker (case-sensitive, as a word or $TICKER) or the first
+    distinctive word of the company name (case-insensitive)."""
+    pats = [r"(?<![A-Za-z0-9])\$?" + re.escape(symbol) + r"(?![A-Za-z0-9])"]
+    words = [w for w in re.findall(r"[A-Za-z][A-Za-z0-9'&.-]+", name or "") if w.lower().strip(".,") not in _NAME_STOP]
+    if words and len(words[0]) >= 3:
+        pats.append(r"(?i:(?<![a-z0-9])" + re.escape(words[0].strip(".,")) + r"(?![a-z0-9]))")
+    return re.compile("|".join(pats))
+
+
 class NewsFilter:
     def __init__(self, *, news, filings, earnings, catalysts, clock, health, logger=None, ttl_sec=300):
         self.news, self.filings, self.earnings, self.catalysts = news, filings, earnings, catalysts
@@ -62,13 +76,13 @@ class NewsFilter:
     def latest(self, symbol: str) -> NewsVerdict | None:
         return self.cache.get(symbol)
 
-    def check(self, symbol: str, quote_type: str = "EQUITY") -> NewsVerdict:
+    def check(self, symbol: str, quote_type: str = "EQUITY", name: str = "") -> NewsVerdict:
         now = self.clock.now()
         c = self.cache.get(symbol)
         if c and c.checked_at and (now - c.checked_at).total_seconds() < self.ttl:
             return c
         try:
-            reasons = self._reasons(symbol, quote_type, now)
+            reasons = self._reasons(symbol, quote_type, now, name)
         except DataError as e:
             self.health.record("api_error", "news_filter", f"{symbol}: {e}")
             reasons = [f"news_source_error: {e}"[:200]]
@@ -79,7 +93,7 @@ class NewsFilter:
         self.cache[symbol] = v
         return v
 
-    def _reasons(self, symbol, quote_type, now) -> list[str]:
+    def _reasons(self, symbol, quote_type, now, name="") -> list[str]:
         r = []
         today = now.date()
         lo, hi = previous_trading_day(today), next_trading_day(today)
@@ -94,8 +108,12 @@ class NewsFilter:
                 r += [f"earnings_within_1d:{e.day.isoformat()}" for e in ev]
         r += [f"catalyst_within_1d:{e.kind}:{e.day.isoformat()}" for e in self.catalysts.events(symbol, lo, hi)]
 
+        relevant = _relevance_rx(symbol, name)
         for h in self.news.headlines(symbol, since):
             text = f"{h.title} {h.summary}"
+            # Ticker feeds include general market stories; only count ones about this name.
+            if not relevant.search(h.title) and not relevant.search(h.summary[:300]):
+                continue
             if m := NEGATIVE.search(text):
                 r.append(f"negative_news:{m.group(0).lower()}: {h.title[:80]}")
             if (m := HYPE.search(text)) or HYPE_EMOJI.search(text):

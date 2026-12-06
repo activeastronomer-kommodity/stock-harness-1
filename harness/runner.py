@@ -235,7 +235,7 @@ class Harness:
                 why = list(c.universe_reasons) + list(c.signal.reasons) + (["stale_quote"] if c.stale else [])
                 self.log.decision(**base, news=None, outcome="skipped", reason="; ".join(why))
                 continue
-            nv = self.news.check(q.symbol, q.quote_type)
+            nv = self.news.check(q.symbol, q.quote_type, q.name)
             base["news"] = nv.to_dict()
             if not nv.ok:
                 self.log.decision(**base, outcome="skipped", reason="news_block: " + " | ".join(nv.reasons))

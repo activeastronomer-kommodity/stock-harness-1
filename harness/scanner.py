@@ -47,10 +47,13 @@ class Scanner:
             sig = compute_signal(q, now, session)
             uni = tuple(universe_violations(q))
             stale = (now - q.timestamp).total_seconds() > rules.MAX_QUOTE_AGE_SEC
-            c = Candidate(q, sig, uni, stale)
-            if stale and not uni and sig.passes:
-                self.health.record("stale_data", "scanner", f"{q.symbol} quote {q.timestamp.isoformat()}")
-            out.append(c)
+            out.append(Candidate(q, sig, uni, stale))
+        # A single stale row is skipped (guardrails also refuse stale quotes).
+        # Widespread staleness means the feed itself is stale: no new orders.
+        tradable = [c for c in out if not c.universe_reasons]
+        n_stale = sum(c.stale for c in tradable)
+        if tradable and n_stale * 2 >= len(tradable) and n_stale >= 2:
+            self.health.record("stale_data", "scanner", f"{n_stale}/{len(tradable)} universe quotes stale")
         out.sort(key=lambda c: c.score, reverse=True)
         if self.logger:
             self.logger.log("scan", n_quotes=len(quotes), n_eligible=sum(c.eligible for c in out),

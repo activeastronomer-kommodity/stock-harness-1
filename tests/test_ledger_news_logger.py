@@ -165,3 +165,19 @@ def test_early_close_flatten_is_1245():
 def test_unknown_calendar_year_fails_closed():
     with pytest.raises(UnknownCalendarYear):
         market_session(datetime(2031, 3, 3).date())
+
+
+def test_unrelated_market_headline_does_not_block(tmp_path):
+    news = FakeNews({"ABCD": [Headline("Cloudflare CEO warns on AI traffic; bitcoin recall fears", "", NOW - timedelta(hours=1))]})
+    assert nf(SimClock(NOW), news=news, tmp_path=tmp_path).check("ABCD", "EQUITY", "Abcd Robotics Inc.").ok
+
+
+def test_headline_naming_company_blocks(tmp_path):
+    news = FakeNews({"ABCD": [Headline("Robotics maker Abcd announces public offering", "", NOW - timedelta(hours=1))]})
+    v = nf(SimClock(NOW), news=news, tmp_path=tmp_path).check("ABCD", "EQUITY", "Abcd Robotics Inc.")
+    assert not v.ok
+
+
+def test_lowercase_word_matching_ticker_is_not_relevant(tmp_path):
+    news = FakeNews({"SNOW": [Headline("Heavy snow warns of shipping delays", "", NOW - timedelta(hours=1))]})
+    assert nf(SimClock(NOW), news=news, tmp_path=tmp_path).check("SNOW", "EQUITY", "Snowflake Inc.").ok

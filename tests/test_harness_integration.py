@@ -154,3 +154,12 @@ def test_restart_mid_day_with_open_positions_does_not_fake_a_mismatch(tmp_path):
     assert ex.execute(ap, mk_quote(timestamp=clock.now())).status == "filled"
     ex2 = DryRunExecutor(None, clock, book_path=book)   # "restart"
     assert ex2.positions() == {"ABCD": 0.49}
+
+
+def test_single_stale_row_skips_ticker_but_keeps_trading(tmp_path):
+    h, market, clock = build(tmp_path)
+    market.stale_symbols = {"WIDE"}
+    h.run_day()
+    assert not any(e["kind"] == "stale_data" for e in events(tmp_path, "health_error"))
+    assert [f for f in events(tmp_path, "fill") if f["side"] == "BUY"]
+    assert not [f for f in events(tmp_path, "fill") if f["ticker"] == "WIDE"]

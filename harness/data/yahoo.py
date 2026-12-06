@@ -69,7 +69,8 @@ def quote_from_yahoo(d: dict, vwap: Optional[float]) -> Quote:
         avg_volume=_f(d, "averageDailyVolume3Month", "averageVolume", "averageDailyVolume10Day") or 0.0,
         market_cap=cap, exchange=(d.get("exchange") or "").upper(), quote_type=qt,
         vwap=vwap, timestamp=_ts(d), currency=(d.get("currency") or "").upper(),
-        market_state=(d.get("marketState") or "").upper())
+        market_state=(d.get("marketState") or "").upper(),
+        name=str(d.get("shortName") or d.get("longName") or ""))
 
 
 SYNTHETIC_HALF_SPREAD_PCT = 0.15   # assumed half-spread when only a last price exists
