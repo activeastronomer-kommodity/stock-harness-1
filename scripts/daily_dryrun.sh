@@ -9,7 +9,10 @@ cd "$REPO"
 git config user.name  >/dev/null || git config user.name  "stock-harness dry-run"
 git config user.email >/dev/null || git config user.email "noreply@anthropic.com"
 
-if git fetch -q --depth 1 origin dryrun-state 2>/dev/null; then
+if git -C "$WT" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  # Reuse an existing worktree (same container as a previous run); take remote if it's ahead.
+  git -C "$WT" fetch -q origin dryrun-state 2>/dev/null && git -C "$WT" merge -q --ff-only FETCH_HEAD 2>/dev/null || true
+elif git fetch -q --depth 1 origin dryrun-state 2>/dev/null; then
   git worktree add -q -f "$WT" FETCH_HEAD && git -C "$WT" checkout -q -B dryrun-state
 else
   git worktree add -q -f --orphan -b dryrun-state "$WT" 2>/dev/null || {
