@@ -1,10 +1,49 @@
 {
-  "cash": 100.0,
-  "positions": {},
-  "marks": {},
-  "day": null,
-  "week": null,
+  "cash": 50.002258,
+  "positions": {
+    "S": {
+      "symbol": "S",
+      "qty": 0.7647,
+      "entry_price": 32.69,
+      "entry_time": "2026-12-07T09:52:05.199171-05:00",
+      "stop_price": 31.382399999999997,
+      "high_water": 33.4897,
+      "trade_id": "T20261207-S-ff68db",
+      "entry_fees": 0.0,
+      "trail_active": false
+    },
+    "CRCL": {
+      "symbol": "CRCL",
+      "qty": 0.5443,
+      "entry_price": 45.93,
+      "entry_time": "2026-12-07T09:57:12.976707-05:00",
+      "stop_price": 44.0928,
+      "high_water": 47.6634,
+      "trade_id": "T20261207-CRCL-cddb64",
+      "entry_fees": 0.0,
+      "trail_active": false
+    }
+  },
+  "marks": {
+    "S": 32.7658,
+    "CRCL": 47.6634
+  },
+  "day": {
+    "date": "2026-12-07",
+    "start_equity": 100.0,
+    "entries": 2,
+    "halted": false,
+    "spy_start": 724.75
+  },
+  "week": {
+    "iso": "2026-W50",
+    "start_equity": 100.0
+  },
   "halts": {},
-  "inception": null,
+  "inception": {
+    "date": "2026-12-07",
+    "equity": 100.0,
+    "spy": 724.75
+  },
   "closed_trades": []
 }
