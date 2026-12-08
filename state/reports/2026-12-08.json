@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-08",
+  "mode": "dry_run",
+  "trades": [
+    {
+      "trade_id": "T20261207-S-ff68db",
+      "symbol": "S",
+      "qty": 0.7647,
+      "entry_price": 32.69,
+      "entry_time": "2026-12-07T09:52:05.199171-05:00",
+      "exit_price": 33.053765,
+      "exit_time": "2026-12-08T13:58:53.420728-05:00",
+      "gross_pnl": 0.278171,
+      "fees": 0.00083,
+      "net_pnl": 0.277341,
+      "exit_reason": "trailing_stop"
+    },
+    {
+      "trade_id": "T20261207-CRCL-cddb64",
+      "symbol": "CRCL",
+      "qty": 0.5443,
+      "entry_price": 45.93,
+      "entry_time": "2026-12-07T09:57:12.976707-05:00",
+      "exit_price": 46.79629,
+      "exit_time": "2026-12-08T15:45:00.349113-05:00",
+      "gross_pnl": 0.471522,
+      "fees": 0.000798,
+      "net_pnl": 0.470724,
+      "exit_reason": "eod_flatten"
+    }
+  ],
+  "n_trades": 2,
+  "wins": 2,
+  "losses": 0,
+  "win_rate": 1.0,
+  "pnl_after_costs": 0.7481,
+  "costs": {
+    "fees": 0.0016,
+    "slippage": 0.0254,
+    "total": 0.027
+  },
+  "start_equity": 101.00145388,
+  "end_equity": 100.7481,
+  "open_positions_at_report": [],
+  "spy": {
+    "start": 722.78,
+    "end": 724.36,
+    "return_pct": 0.2186,
+    "buy_hold_pnl": 0.2208
+  },
+  "vs_spy": 0.5273,
+  "since_inception": {
+    "start_date": "2026-12-07",
+    "start_equity": 100.0,
+    "pnl": 0.7481,
+    "spy_buy_hold_pnl": -0.0538
+  },
+  "guardrail_rejections": {},
+  "news_blocked": [],
+  "halts": [],
+  "health_errors": [
+    "stale_data:monitor",
+    "stale_data:monitor",
+    "stale_data:monitor",
+    "stale_data:monitor",
+    "api_error:monitor"
+  ],
+  "log_integrity": "ok (11250 records)"
+}
