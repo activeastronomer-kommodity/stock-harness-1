@@ -1,13 +1,13 @@
 {
-  "cash": 100.74806475,
+  "cash": 101.79688872,
   "positions": {},
   "marks": {},
   "day": {
-    "date": "2026-12-08",
-    "start_equity": 101.00145388,
-    "entries": 0,
+    "date": "2026-12-09",
+    "start_equity": 100.74806475,
+    "entries": 3,
     "halted": false,
-    "spy_start": 722.78
+    "spy_start": 722.17
   },
   "week": {
     "iso": "2026-W50",
@@ -44,6 +44,45 @@
       "gross_pnl": 0.471522,
       "fees": 0.000798,
       "net_pnl": 0.470724,
+      "exit_reason": "eod_flatten"
+    },
+    {
+      "trade_id": "T20261209-MP-61eb4d",
+      "symbol": "MP",
+      "qty": 0.6566,
+      "entry_price": 38.07,
+      "entry_time": "2026-12-09T09:48:04.965453-05:00",
+      "exit_price": 38.363109,
+      "exit_time": "2026-12-09T10:25:05.049470-05:00",
+      "gross_pnl": 0.192455,
+      "fees": 0.000809,
+      "net_pnl": 0.191646,
+      "exit_reason": "trailing_stop"
+    },
+    {
+      "trade_id": "T20261209-CRCL-50e869",
+      "symbol": "CRCL",
+      "qty": 0.5122,
+      "entry_price": 48.8,
+      "entry_time": "2026-12-09T09:45:13.714569-05:00",
+      "exit_price": 50.159508,
+      "exit_time": "2026-12-09T11:03:07.561488-05:00",
+      "gross_pnl": 0.69634,
+      "fees": 0.000799,
+      "net_pnl": 0.695541,
+      "exit_reason": "trailing_stop"
+    },
+    {
+      "trade_id": "T20261209-NU-2c6fa6",
+      "symbol": "NU",
+      "qty": 1.9364,
+      "entry_price": 12.91,
+      "entry_time": "2026-12-09T09:49:06.032634-05:00",
+      "exit_price": 12.994,
+      "exit_time": "2026-12-09T15:45:08.925980-05:00",
+      "gross_pnl": 0.162658,
+      "fees": 0.001021,
+      "net_pnl": 0.161637,
       "exit_reason": "eod_flatten"
     }
   ]

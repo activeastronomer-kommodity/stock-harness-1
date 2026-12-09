@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-09",
+  "mode": "dry_run",
+  "trades": [
+    {
+      "trade_id": "T20261209-MP-61eb4d",
+      "symbol": "MP",
+      "qty": 0.6566,
+      "entry_price": 38.07,
+      "entry_time": "2026-12-09T09:48:04.965453-05:00",
+      "exit_price": 38.363109,
+      "exit_time": "2026-12-09T10:25:05.049470-05:00",
+      "gross_pnl": 0.192455,
+      "fees": 0.000809,
+      "net_pnl": 0.191646,
+      "exit_reason": "trailing_stop"
+    },
+    {
+      "trade_id": "T20261209-CRCL-50e869",
+      "symbol": "CRCL",
+      "qty": 0.5122,
+      "entry_price": 48.8,
+      "entry_time": "2026-12-09T09:45:13.714569-05:00",
+      "exit_price": 50.159508,
+      "exit_time": "2026-12-09T11:03:07.561488-05:00",
+      "gross_pnl": 0.69634,
+      "fees": 0.000799,
+      "net_pnl": 0.695541,
+      "exit_reason": "trailing_stop"
+    },
+    {
+      "trade_id": "T20261209-NU-2c6fa6",
+      "symbol": "NU",
+      "qty": 1.9364,
+      "entry_price": 12.91,
+      "entry_time": "2026-12-09T09:49:06.032634-05:00",
+      "exit_price": 12.994,
+      "exit_time": "2026-12-09T15:45:08.925980-05:00",
+      "gross_pnl": 0.162658,
+      "fees": 0.001021,
+      "net_pnl": 0.161637,
+      "exit_reason": "eod_flatten"
+    }
+  ],
+  "n_trades": 3,
+  "wins": 3,
+  "losses": 0,
+  "win_rate": 1.0,
+  "pnl_after_costs": 1.0488,
+  "costs": {
+    "fees": 0.0026,
+    "slippage": 0.0548,
+    "total": 0.0575
+  },
+  "start_equity": 100.74806475,
+  "end_equity": 101.7969,
+  "open_positions_at_report": [],
+  "spy": {
+    "start": 722.17,
+    "end": 724.315,
+    "return_pct": 0.297,
+    "buy_hold_pnl": 0.2992
+  },
+  "vs_spy": 0.7496,
+  "since_inception": {
+    "start_date": "2026-12-07",
+    "start_equity": 100.0,
+    "pnl": 1.7969,
+    "spy_buy_hold_pnl": -0.06
+  },
+  "guardrail_rejections": {
+    "spread_too_wide": 2
+  },
+  "news_blocked": [
+    "CHWY",
+    "GME",
+    "HOOD",
+    "MU",
+    "NAVN",
+    "PL",
+    "SNPS"
+  ],
+  "halts": [],
+  "health_errors": [],
+  "log_integrity": "ok (43497 records)"
+}
