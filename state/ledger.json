@@ -1,13 +1,13 @@
 {
-  "cash": 101.79688872,
+  "cash": 100.02707043,
   "positions": {},
   "marks": {},
   "day": {
-    "date": "2026-12-09",
-    "start_equity": 100.74806475,
+    "date": "2026-12-10",
+    "start_equity": 101.79688872,
     "entries": 3,
     "halted": false,
-    "spy_start": 722.17
+    "spy_start": 718.085
   },
   "week": {
     "iso": "2026-W50",
@@ -83,6 +83,45 @@
       "gross_pnl": 0.162658,
       "fees": 0.001021,
       "net_pnl": 0.161637,
+      "exit_reason": "eod_flatten"
+    },
+    {
+      "trade_id": "T20261210-SNOW-0d5f15",
+      "symbol": "SNOW",
+      "qty": 0.082,
+      "entry_price": 304.75,
+      "entry_time": "2026-12-10T09:58:03.252580-05:00",
+      "exit_price": 292.204625,
+      "exit_time": "2026-12-10T10:59:43.019004-05:00",
+      "gross_pnl": -1.028721,
+      "fees": 0.00068,
+      "net_pnl": -1.029401,
+      "exit_reason": "stop_loss"
+    },
+    {
+      "trade_id": "T20261210-COHR-7755f8",
+      "symbol": "COHR",
+      "qty": 0.1016,
+      "entry_price": 245.83,
+      "entry_time": "2026-12-10T09:46:01.413194-05:00",
+      "exit_price": 238.991245,
+      "exit_time": "2026-12-10T15:45:00.465336-05:00",
+      "gross_pnl": -0.694818,
+      "fees": 0.000692,
+      "net_pnl": -0.69551,
+      "exit_reason": "eod_flatten"
+    },
+    {
+      "trade_id": "T20261210-ZTO-72f410",
+      "symbol": "ZTO",
+      "qty": 1.1944,
+      "entry_price": 20.93,
+      "entry_time": "2026-12-10T09:55:03.265768-05:00",
+      "exit_price": 20.893148,
+      "exit_time": "2026-12-10T15:45:00.467419-05:00",
+      "gross_pnl": -0.044016,
+      "fees": 0.000892,
+      "net_pnl": -0.044908,
       "exit_reason": "eod_flatten"
     }
   ]
