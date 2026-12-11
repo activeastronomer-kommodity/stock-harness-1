@@ -163,3 +163,27 @@ def test_single_stale_row_skips_ticker_but_keeps_trading(tmp_path):
     assert not any(e["kind"] == "stale_data" for e in events(tmp_path, "health_error"))
     assert [f for f in events(tmp_path, "fill") if f["side"] == "BUY"]
     assert not [f for f in events(tmp_path, "fill") if f["ticker"] == "WIDE"]
+
+
+def test_briefly_lagging_position_quote_does_not_halt_entries(tmp_path):
+    from dataclasses import replace as dc_replace
+    h, market, clock = build(tmp_path)
+    orig = market.quotes
+
+    def lagging(symbols):
+        # position quotes lag 2 minutes (last-trade time), as Yahoo chart quotes do
+        return {s: dc_replace(q, timestamp=q.timestamp - timedelta(seconds=120)) for s, q in orig(symbols).items()}
+    market.quotes = lagging
+    h.run_day()
+    assert not any(e["kind"] == "stale_data" for e in events(tmp_path, "health_error"))
+    assert len([f for f in events(tmp_path, "fill") if f["side"] == "BUY"]) >= 2   # kept trading after first entry
+
+
+def test_persistently_stale_position_quote_halts_entries(tmp_path):
+    from dataclasses import replace as dc_replace
+    h, market, clock = build(tmp_path)
+    orig = market.quotes
+    market.quotes = lambda syms: {s: dc_replace(q, timestamp=q.timestamp - timedelta(minutes=10))
+                                  for s, q in orig(syms).items()}
+    h.run_day()
+    assert any(e["kind"] == "stale_data" for e in events(tmp_path, "health_error"))

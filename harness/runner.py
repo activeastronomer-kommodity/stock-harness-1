@@ -16,6 +16,8 @@ from .scanner import Scanner
 from .strategy import RuleStrategy, floor_to
 
 FLATTEN_HALTS = {"daily_loss", "weekly_loss", "account_equity"}
+STALE_POSITION_LATCH_SEC = 300   # a held position's quote this old = the feed is stale
+OPEN_GRACE_MIN = 5               # first minutes after the open still show yesterday's close
 
 
 class Harness:
@@ -142,8 +144,18 @@ class Harness:
                 fresh = {}
             now = self.clock.now()
             for s, q in fresh.items():
-                if (now - q.timestamp).total_seconds() > rules.MAX_QUOTE_AGE_SEC:
-                    self.health.record("stale_data", "monitor", f"{s} {q.timestamp.isoformat()}")
+                age = (now - q.timestamp).total_seconds()
+                if age > rules.MAX_QUOTE_AGE_SEC:
+                    # Chart quotes carry the last *trade* time, which can lag a few
+                    # minutes on quieter names, and still shows yesterday's close for
+                    # the first minutes after the open. Skip this tick (guardrails and
+                    # the executor refuse stale quotes anyway); only a persistently
+                    # stale feed counts as a health error.
+                    if age > STALE_POSITION_LATCH_SEC and now >= session.open + timedelta(minutes=OPEN_GRACE_MIN):
+                        self.health.record("stale_data", "monitor", f"{s} {q.timestamp.isoformat()}")
+                    else:
+                        self.log.log("stale_quote_skipped", ticker=s, quote_time=q.timestamp.isoformat(),
+                                     age_sec=round(age))
                     continue
                 self.quotes[s] = q
             self.ledger.update_marks({s: q.bid for s, q in fresh.items() if s in self.quotes and self.quotes[s] is q})

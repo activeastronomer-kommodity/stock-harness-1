@@ -25,7 +25,13 @@ push_state() {
   git commit -qm "dry-run state $(TZ=America/New_York date +%F' '%H:%M) ET" || true
   for i in 1 2 3 4; do git -c push.negotiate=true push -q -u origin dryrun-state && break; sleep $((2**i)); done
 }
-trap push_state EXIT
+trap 'kill $CKPT 2>/dev/null; push_state' EXIT
+
+# Checkpoint state to GitHub every 20 min, so a container shutdown mid-day
+# loses at most 20 minutes (the exit trap can't run if the container dies).
+( trap 'kill $SL 2>/dev/null; exit 0' TERM
+  while :; do sleep 1200 & SL=$!; wait $SL; (push_state); done ) >/dev/null 2>&1 </dev/null &
+CKPT=$!
 
 export SEC_USER_AGENT="${SEC_USER_AGENT:-stock-harness-dryrun admin@example.com}"
 cd "$REPO"
