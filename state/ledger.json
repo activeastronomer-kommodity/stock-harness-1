@@ -1,13 +1,13 @@
 {
-  "cash": 100.02707043,
+  "cash": 99.61132401,
   "positions": {},
   "marks": {},
   "day": {
-    "date": "2026-12-10",
-    "start_equity": 101.79688872,
-    "entries": 3,
+    "date": "2026-12-11",
+    "start_equity": 100.02707043,
+    "entries": 1,
     "halted": false,
-    "spy_start": 718.085
+    "spy_start": 702.94
   },
   "week": {
     "iso": "2026-W50",
@@ -122,6 +122,19 @@
       "gross_pnl": -0.044016,
       "fees": 0.000892,
       "net_pnl": -0.044908,
+      "exit_reason": "eod_flatten"
+    },
+    {
+      "trade_id": "T20261211-CHWY-4acf19",
+      "symbol": "CHWY",
+      "qty": 0.9211,
+      "entry_price": 27.14,
+      "entry_time": "2026-12-11T12:11:15.931383-05:00",
+      "exit_price": 26.689549,
+      "exit_time": "2026-12-11T15:45:02.931126-05:00",
+      "gross_pnl": -0.41491,
+      "fees": 0.000836,
+      "net_pnl": -0.415746,
       "exit_reason": "eod_flatten"
     }
   ]

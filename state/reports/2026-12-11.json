@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-11",
+  "mode": "dry_run",
+  "trades": [
+    {
+      "trade_id": "T20261211-CHWY-4acf19",
+      "symbol": "CHWY",
+      "qty": 0.9211,
+      "entry_price": 27.14,
+      "entry_time": "2026-12-11T12:11:15.931383-05:00",
+      "exit_price": 26.689549,
+      "exit_time": "2026-12-11T15:45:02.931126-05:00",
+      "gross_pnl": -0.41491,
+      "fees": 0.000836,
+      "net_pnl": -0.415746,
+      "exit_reason": "eod_flatten"
+    }
+  ],
+  "n_trades": 1,
+  "wins": 0,
+  "losses": 1,
+  "win_rate": 0.0,
+  "pnl_after_costs": -0.4157,
+  "costs": {
+    "fees": 0.0008,
+    "slippage": 0.0215,
+    "total": 0.0223
+  },
+  "start_equity": 100.02707043,
+  "end_equity": 99.6113,
+  "open_positions_at_report": [],
+  "spy": {
+    "start": 702.94,
+    "end": 705.59,
+    "return_pct": 0.377,
+    "buy_hold_pnl": 0.3771
+  },
+  "vs_spy": -0.7928,
+  "since_inception": {
+    "start_date": "2026-12-07",
+    "start_equity": 100.0,
+    "pnl": -0.3887,
+    "spy_buy_hold_pnl": -2.6437
+  },
+  "guardrail_rejections": {
+    "spread_too_wide": 61
+  },
+  "news_blocked": [
+    "ALK",
+    "BIRK",
+    "MU"
+  ],
+  "halts": [],
+  "health_errors": [
+    "stale_data:monitor",
+    "stale_data:monitor",
+    "stale_data:monitor",
+    "stale_data:monitor",
+    "stale_data:monitor",
+    "stale_data:monitor",
+    "stale_data:monitor",
+    "stale_data:monitor",
+    "stale_data:monitor",
+    "stale_data:monitor",
+    "stale_data:monitor"
+  ],
+  "log_integrity": "ok (71728 records)"
+}
