@@ -7,14 +7,14 @@
       "entry_price": 27.82,
       "entry_time": "2026-12-14T11:54:21.541054-05:00",
       "stop_price": 26.7072,
-      "high_water": 27.8881,
+      "high_water": 27.9081,
       "trade_id": "T20261214-CHWY-b18524",
       "entry_fees": 0.0,
       "trail_active": false
     }
   },
   "marks": {
-    "CHWY": 27.6684
+    "CHWY": 27.9081
   },
   "day": {
     "date": "2026-12-14",
