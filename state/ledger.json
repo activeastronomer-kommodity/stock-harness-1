@@ -7,14 +7,14 @@
       "entry_price": 329.64,
       "entry_time": "2026-12-14T10:01:09.102934-05:00",
       "stop_price": 316.45439999999996,
-      "high_water": 329.7496,
+      "high_water": 330.3038,
       "trade_id": "T20261214-NET-ac2ba8",
       "entry_fees": 0.0,
       "trail_active": false
     }
   },
   "marks": {
-    "NET": 329.7496
+    "NET": 330.3038
   },
   "day": {
     "date": "2026-12-14",
