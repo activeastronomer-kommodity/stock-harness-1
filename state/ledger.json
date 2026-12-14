@@ -1,5 +1,5 @@
 {
-  "cash": 74.62461201,
+  "cash": 49.62556001,
   "positions": {
     "NET": {
       "symbol": "NET",
@@ -11,15 +11,27 @@
       "trade_id": "T20261214-NET-ac2ba8",
       "entry_fees": 0.0,
       "trail_active": false
+    },
+    "CHWY": {
+      "symbol": "CHWY",
+      "qty": 0.8986,
+      "entry_price": 27.82,
+      "entry_time": "2026-12-14T11:54:21.541054-05:00",
+      "stop_price": 26.7072,
+      "high_water": 27.8881,
+      "trade_id": "T20261214-CHWY-b18524",
+      "entry_fees": 0.0,
+      "trail_active": false
     }
   },
   "marks": {
-    "NET": 330.3038
+    "NET": 319.5699,
+    "CHWY": 27.8881
   },
   "day": {
     "date": "2026-12-14",
     "start_equity": 99.61132401,
-    "entries": 1,
+    "entries": 2,
     "halted": false,
     "spy_start": 707.66
   },
