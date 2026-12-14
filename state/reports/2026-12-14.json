@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-14",
+  "mode": "dry_run",
+  "trades": [
+    {
+      "trade_id": "T20261214-NET-ac2ba8",
+      "symbol": "NET",
+      "qty": 0.0758,
+      "entry_price": 329.64,
+      "entry_time": "2026-12-14T10:01:09.102934-05:00",
+      "exit_price": 316.06189,
+      "exit_time": "2026-12-14T12:24:25.810069-05:00",
+      "gross_pnl": -1.029221,
+      "fees": 0.000679,
+      "net_pnl": -1.0299,
+      "exit_reason": "stop_loss"
+    },
+    {
+      "trade_id": "T20261214-CHWY-b18524",
+      "symbol": "CHWY",
+      "qty": 0.8986,
+      "entry_price": 27.82,
+      "entry_time": "2026-12-14T11:54:21.541054-05:00",
+      "exit_price": 27.609688,
+      "exit_time": "2026-12-14T15:45:04.197187-05:00",
+      "gross_pnl": -0.188986,
+      "fees": 0.000839,
+      "net_pnl": -0.189825,
+      "exit_reason": "eod_flatten"
+    }
+  ],
+  "n_trades": 2,
+  "wins": 0,
+  "losses": 2,
+  "win_rate": 0.0,
+  "pnl_after_costs": -1.2197,
+  "costs": {
+    "fees": 0.0015,
+    "slippage": 0.0455,
+    "total": 0.047
+  },
+  "start_equity": 99.61132401,
+  "end_equity": 98.3916,
+  "open_positions_at_report": [],
+  "spy": {
+    "start": 707.66,
+    "end": 698.38,
+    "return_pct": -1.3114,
+    "buy_hold_pnl": -1.3063
+  },
+  "vs_spy": 0.0865,
+  "since_inception": {
+    "start_date": "2026-12-07",
+    "start_equity": 100.0,
+    "pnl": -1.6084,
+    "spy_buy_hold_pnl": -3.6385
+  },
+  "guardrail_rejections": {
+    "spread_too_wide": 32
+  },
+  "news_blocked": [
+    "AVGO",
+    "CRWV",
+    "DELL",
+    "HBAN",
+    "LNC",
+    "MSTR",
+    "MU",
+    "NBIS",
+    "ORCL",
+    "RBLX",
+    "SNDK",
+    "TSLA"
+  ],
+  "halts": [],
+  "health_errors": [],
+  "log_integrity": "ok (103616 records)"
+}
