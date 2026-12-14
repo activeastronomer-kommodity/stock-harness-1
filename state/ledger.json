@@ -1,11 +1,25 @@
 {
-  "cash": 99.61132401,
-  "positions": {},
-  "marks": {},
+  "cash": 74.62461201,
+  "positions": {
+    "NET": {
+      "symbol": "NET",
+      "qty": 0.0758,
+      "entry_price": 329.64,
+      "entry_time": "2026-12-14T10:01:09.102934-05:00",
+      "stop_price": 316.45439999999996,
+      "high_water": 329.7496,
+      "trade_id": "T20261214-NET-ac2ba8",
+      "entry_fees": 0.0,
+      "trail_active": false
+    }
+  },
+  "marks": {
+    "NET": 329.7496
+  },
   "day": {
     "date": "2026-12-14",
     "start_equity": 99.61132401,
-    "entries": 0,
+    "entries": 1,
     "halted": false,
     "spy_start": 707.66
   },
