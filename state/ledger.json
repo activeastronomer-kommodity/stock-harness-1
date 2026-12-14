@@ -1,21 +1,7 @@
 {
-  "cash": 73.58237227,
-  "positions": {
-    "CHWY": {
-      "symbol": "CHWY",
-      "qty": 0.8986,
-      "entry_price": 27.82,
-      "entry_time": "2026-12-14T11:54:21.541054-05:00",
-      "stop_price": 26.7072,
-      "high_water": 27.938,
-      "trade_id": "T20261214-CHWY-b18524",
-      "entry_fees": 0.0,
-      "trail_active": false
-    }
-  },
-  "marks": {
-    "CHWY": 27.938
-  },
+  "cash": 98.39159891,
+  "positions": {},
+  "marks": {},
   "day": {
     "date": "2026-12-14",
     "start_equity": 99.61132401,
@@ -163,6 +149,19 @@
       "fees": 0.000679,
       "net_pnl": -1.0299,
       "exit_reason": "stop_loss"
+    },
+    {
+      "trade_id": "T20261214-CHWY-b18524",
+      "symbol": "CHWY",
+      "qty": 0.8986,
+      "entry_price": 27.82,
+      "entry_time": "2026-12-14T11:54:21.541054-05:00",
+      "exit_price": 27.609688,
+      "exit_time": "2026-12-14T15:45:04.197187-05:00",
+      "gross_pnl": -0.188986,
+      "fees": 0.000839,
+      "net_pnl": -0.189825,
+      "exit_reason": "eod_flatten"
     }
   ]
 }
