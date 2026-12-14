@@ -181,3 +181,18 @@ def test_headline_naming_company_blocks(tmp_path):
 def test_lowercase_word_matching_ticker_is_not_relevant(tmp_path):
     news = FakeNews({"SNOW": [Headline("Heavy snow warns of shipping delays", "", NOW - timedelta(hours=1))]})
     assert nf(SimClock(NOW), news=news, tmp_path=tmp_path).check("SNOW", "EQUITY", "Snowflake Inc.").ok
+
+
+def test_log_rotation_gzips_old_days_and_keeps_chains(tmp_path):
+    logs = tmp_path / "logs"
+    d1, d2 = jl.day_log_path(logs, "2026-12-01"), jl.day_log_path(logs, "2026-12-02")
+    logs.mkdir()
+    for p in (d1, d2, logs / "decisions.jsonl"):           # legacy single file too
+        lg = jl.JsonlLogger(p, SimClock(NOW))
+        for i in range(3):
+            lg.log("x", i=i)
+    done = jl.compress_old(logs, keep=d2)
+    assert sorted(p.name for p in done) == ["decisions-2026-12-01.jsonl.gz", "decisions.jsonl.gz"]
+    assert d2.exists() and not d1.exists()
+    assert jl.verify(d1)[0] and len(jl.read(d1)) == 3       # read/verify find the .gz
+    assert jl.verify(logs / "decisions.jsonl.gz")[0]

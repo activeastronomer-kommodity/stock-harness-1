@@ -7,6 +7,7 @@ ever opened with O_APPEND and fsync'd after each write.
 """
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import os
@@ -59,8 +60,32 @@ class JsonlLogger:
 def read(path: str | Path) -> list[dict]:
     p = Path(path)
     if not p.exists():
-        return []
-    return [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
+        gz = p.with_name(p.name + ".gz")
+        if not gz.exists():
+            return []
+        p = gz
+    text = gzip.decompress(p.read_bytes()).decode() if p.suffix == ".gz" else p.read_text()
+    return [json.loads(l) for l in text.splitlines() if l.strip()]
+
+
+def day_log_path(logs_dir: str | Path, day: str) -> Path:
+    """One hash-chained file per trading day keeps every file far below
+    GitHub's 100 MB limit (a busy day is ~10 MB raw, ~1 MB gzipped)."""
+    return Path(logs_dir) / f"decisions-{day}.jsonl"
+
+
+def compress_old(logs_dir: str | Path, keep: Path | None = None) -> list[Path]:
+    """Gzip every plain .jsonl log except `keep` (today's). Contents and hash
+    chains are unchanged; read()/verify() handle .gz transparently."""
+    out = []
+    for p in sorted(Path(logs_dir).glob("*.jsonl")):
+        if keep is not None and p.resolve() == Path(keep).resolve():
+            continue
+        gz = p.with_name(p.name + ".gz")
+        gz.write_bytes(gzip.compress(p.read_bytes(), compresslevel=9))
+        p.unlink()
+        out.append(gz)
+    return out
 
 
 def verify(path: str | Path) -> tuple[bool, str]:

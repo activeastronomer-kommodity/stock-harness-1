@@ -21,8 +21,16 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 
-def _paths(state_dir: Path):
-    return state_dir / "ledger.json", state_dir / "logs" / "decisions.jsonl", state_dir / "reports"
+def _paths(state_dir: Path, day: str | None = None):
+    """(ledger, today's log file, reports dir). Older logs are gzipped."""
+    day = day or datetime.now(ET).date().isoformat()
+    return state_dir / "ledger.json", jl.day_log_path(state_dir / "logs", day), state_dir / "reports"
+
+
+def _open_day_log(logp: Path, clock) -> "jl.JsonlLogger":
+    logp.parent.mkdir(parents=True, exist_ok=True)
+    jl.compress_old(logp.parent, keep=logp)
+    return jl.JsonlLogger(logp, clock)
 
 
 def _require_integrity() -> None:
@@ -47,8 +55,8 @@ def cmd_run(a) -> int:
         return 2
     clock = SystemClock()
     sd = Path(a.state_dir)
-    lp, logp, rp = _paths(sd)
-    log = jl.JsonlLogger(logp, clock)
+    lp, logp, rp = _paths(sd, clock.now().date().isoformat())
+    log = _open_day_log(logp, clock)
     health = HealthMonitor(log)
     ledger = Ledger(lp, starting_cash=a.starting_cash)
     costs = CostModel(slippage_pct=a.slippage_pct)
@@ -85,7 +93,8 @@ def cmd_simulate(a) -> int:
     ledger = Ledger(lp, starting_cash=a.starting_cash)
     for i in range(a.days):
         clock = SimClock(datetime.combine(d, time(9, 0), ET))
-        log = jl.JsonlLogger(logp, clock)
+        lp, logp, rp = _paths(out, d.isoformat())
+        log = _open_day_log(logp, clock)
         health = HealthMonitor(log)
         market = FakeMarket(clock, d, seed=a.seed + i)
         news, filings, earn = default_news(clock, d)
@@ -102,13 +111,14 @@ def cmd_simulate(a) -> int:
 
 
 def cmd_report(a) -> int:
-    lp, logp, rp = _paths(Path(a.state_dir))
+    day = a.date or datetime.now(ET).date().isoformat()
+    lp, logp, rp = _paths(Path(a.state_dir), day)
     ledger = Ledger(lp)
     spy = a.spy_end
     if spy is None and not a.offline:
         from .data.yahoo import YahooMarketData
         spy = YahooMarketData().spy_price()
-    rep = build_report(ledger, logp, a.date or datetime.now(ET).date().isoformat(), spy)
+    rep = build_report(ledger, logp, day, spy)
     print(render_markdown(rep))
     write_report(rep, rp)
     return 0
@@ -135,7 +145,7 @@ def cmd_resume(a) -> int:
         print("not confirmed")
         return 1
     msg = l.resume(a.reason)
-    jl.JsonlLogger(logp, SystemClock()).log("resume", reason=a.reason, result=msg, by="human-cli")
+    _open_day_log(logp, SystemClock()).log("resume", reason=a.reason, result=msg, by="human-cli")
     print(msg)
     return 0
 
@@ -148,9 +158,17 @@ def cmd_lock(a) -> int:
 
 
 def cmd_verify(a) -> int:
-    ok, msg = jl.verify(Path(a.path) if a.path else _paths(Path(a.state_dir))[1])
-    print(msg)
-    return 0 if ok else 1
+    if a.path:
+        paths = [Path(a.path)]
+    else:
+        logs = Path(a.state_dir) / "logs"
+        paths = sorted(list(logs.glob("*.jsonl")) + list(logs.glob("*.jsonl.gz")))
+    bad = 0
+    for p in paths:
+        ok, msg = jl.verify(p)
+        bad += not ok
+        print(f"{p.name}: {msg}")
+    return 1 if bad else 0
 
 
 def main(argv=None) -> int:
