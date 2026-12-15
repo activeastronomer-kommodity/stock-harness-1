@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-15",
+  "mode": "dry_run",
+  "trades": [
+    {
+      "trade_id": "T20261215-NET-d81f4f",
+      "symbol": "NET",
+      "qty": 0.0749,
+      "entry_price": 333.36,
+      "entry_time": "2026-12-15T10:35:04.226724-05:00",
+      "exit_price": 344.839194,
+      "exit_time": "2026-12-15T15:45:03.730095-05:00",
+      "gross_pnl": 0.859792,
+      "fees": 0.00073,
+      "net_pnl": 0.859062,
+      "exit_reason": "eod_flatten"
+    }
+  ],
+  "n_trades": 1,
+  "wins": 1,
+  "losses": 0,
+  "win_rate": 1.0,
+  "pnl_after_costs": 0.8591,
+  "costs": {
+    "fees": 0.0007,
+    "slippage": 0.0249,
+    "total": 0.0256
+  },
+  "start_equity": 98.39159891,
+  "end_equity": 99.2507,
+  "open_positions_at_report": [],
+  "spy": {
+    "start": 701.34,
+    "end": 688.93,
+    "return_pct": -1.7695,
+    "buy_hold_pnl": -1.741
+  },
+  "vs_spy": 2.6001,
+  "since_inception": {
+    "start_date": "2026-12-07",
+    "start_equity": 100.0,
+    "pnl": -0.7493,
+    "spy_buy_hold_pnl": -4.9424
+  },
+  "guardrail_rejections": {
+    "spread_too_wide": 30
+  },
+  "news_blocked": [
+    "ANT",
+    "ORCL",
+    "TSLA"
+  ],
+  "halts": [],
+  "health_errors": [],
+  "log_integrity": "ok (28753 records)"
+}
