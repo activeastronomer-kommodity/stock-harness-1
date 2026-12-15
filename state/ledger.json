@@ -6,15 +6,15 @@
       "qty": 0.0749,
       "entry_price": 333.36,
       "entry_time": "2026-12-15T10:35:04.226724-05:00",
-      "stop_price": 320.0256,
-      "high_water": 343.5789,
+      "stop_price": 336.342747,
+      "high_water": 346.7451,
       "trade_id": "T20261215-NET-d81f4f",
       "entry_fees": 0.0,
-      "trail_active": false
+      "trail_active": true
     }
   },
   "marks": {
-    "NET": 343.5789
+    "NET": 346.7451
   },
   "day": {
     "date": "2026-12-15",
