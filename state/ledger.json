@@ -1,21 +1,7 @@
 {
-  "cash": 73.42293491,
-  "positions": {
-    "NET": {
-      "symbol": "NET",
-      "qty": 0.0749,
-      "entry_price": 333.36,
-      "entry_time": "2026-12-15T10:35:04.226724-05:00",
-      "stop_price": 338.392163,
-      "high_water": 348.8579,
-      "trade_id": "T20261215-NET-d81f4f",
-      "entry_fees": 0.0,
-      "trail_active": true
-    }
-  },
-  "marks": {
-    "NET": 348.8579
-  },
+  "cash": 99.25066054,
+  "positions": {},
+  "marks": {},
   "day": {
     "date": "2026-12-15",
     "start_equity": 98.39159891,
@@ -175,6 +161,19 @@
       "gross_pnl": -0.188986,
       "fees": 0.000839,
       "net_pnl": -0.189825,
+      "exit_reason": "eod_flatten"
+    },
+    {
+      "trade_id": "T20261215-NET-d81f4f",
+      "symbol": "NET",
+      "qty": 0.0749,
+      "entry_price": 333.36,
+      "entry_time": "2026-12-15T10:35:04.226724-05:00",
+      "exit_price": 344.839194,
+      "exit_time": "2026-12-15T15:45:03.730095-05:00",
+      "gross_pnl": 0.859792,
+      "fees": 0.00073,
+      "net_pnl": 0.859062,
       "exit_reason": "eod_flatten"
     }
   ]
