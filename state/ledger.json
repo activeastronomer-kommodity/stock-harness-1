@@ -1,11 +1,25 @@
 {
-  "cash": 98.39159891,
-  "positions": {},
-  "marks": {},
+  "cash": 73.42293491,
+  "positions": {
+    "NET": {
+      "symbol": "NET",
+      "qty": 0.0749,
+      "entry_price": 333.36,
+      "entry_time": "2026-12-15T10:35:04.226724-05:00",
+      "stop_price": 320.0256,
+      "high_water": 334.168,
+      "trade_id": "T20261215-NET-d81f4f",
+      "entry_fees": 0.0,
+      "trail_active": false
+    }
+  },
+  "marks": {
+    "NET": 334.168
+  },
   "day": {
     "date": "2026-12-15",
     "start_equity": 98.39159891,
-    "entries": 0,
+    "entries": 1,
     "halted": false,
     "spy_start": 701.34
   },
