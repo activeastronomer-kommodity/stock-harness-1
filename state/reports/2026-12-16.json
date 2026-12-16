@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-16",
+  "mode": "dry_run",
+  "trades": [
+    {
+      "trade_id": "T20261216-STM-e40c35",
+      "symbol": "STM",
+      "qty": 0.5781,
+      "entry_price": 43.24,
+      "entry_time": "2026-12-16T10:39:12.699142-05:00",
+      "exit_price": 44.041768,
+      "exit_time": "2026-12-16T15:45:08.446630-05:00",
+      "gross_pnl": 0.463502,
+      "fees": 0.000804,
+      "net_pnl": 0.462698,
+      "exit_reason": "eod_flatten"
+    },
+    {
+      "trade_id": "T20261216-CTRI-f13758",
+      "symbol": "CTRI",
+      "qty": 1.0926,
+      "entry_price": 22.88,
+      "entry_time": "2026-12-16T12:51:27.945603-05:00",
+      "exit_price": 24.051868,
+      "exit_time": "2026-12-16T15:45:08.448876-05:00",
+      "gross_pnl": 1.280383,
+      "fees": 0.000912,
+      "net_pnl": 1.279471,
+      "exit_reason": "eod_flatten"
+    }
+  ],
+  "n_trades": 2,
+  "wins": 2,
+  "losses": 0,
+  "win_rate": 1.0,
+  "pnl_after_costs": 1.7422,
+  "costs": {
+    "fees": 0.0017,
+    "slippage": 0.0484,
+    "total": 0.0501
+  },
+  "start_equity": 99.25066054,
+  "end_equity": 100.9928,
+  "open_positions_at_report": [],
+  "spy": {
+    "start": 691.94,
+    "end": 696.4,
+    "return_pct": 0.6446,
+    "buy_hold_pnl": 0.6397
+  },
+  "vs_spy": 1.1024,
+  "since_inception": {
+    "start_date": "2026-12-07",
+    "start_equity": 100.0,
+    "pnl": 0.9928,
+    "spy_buy_hold_pnl": -3.9117
+  },
+  "guardrail_rejections": {
+    "spread_too_wide": 63
+  },
+  "news_blocked": [
+    "ALKS",
+    "CAT",
+    "CRWV",
+    "MU",
+    "NVDA",
+    "ORCL",
+    "SNDK"
+  ],
+  "halts": [],
+  "health_errors": [],
+  "log_integrity": "ok (35081 records)"
+}
