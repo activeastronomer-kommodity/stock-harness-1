@@ -1,33 +1,7 @@
 {
-  "cash": 49.25492854,
-  "positions": {
-    "STM": {
-      "symbol": "STM",
-      "qty": 0.5781,
-      "entry_price": 43.24,
-      "entry_time": "2026-12-16T10:39:12.699142-05:00",
-      "stop_price": 41.5104,
-      "high_water": 44.0139,
-      "trade_id": "T20261216-STM-e40c35",
-      "entry_fees": 0.0,
-      "trail_active": false
-    },
-    "CTRI": {
-      "symbol": "CTRI",
-      "qty": 1.0926,
-      "entry_price": 22.88,
-      "entry_time": "2026-12-16T12:51:27.945603-05:00",
-      "stop_price": 23.264480000000002,
-      "high_water": 23.984,
-      "trade_id": "T20261216-CTRI-f13758",
-      "entry_fees": 0.0,
-      "trail_active": true
-    }
-  },
-  "marks": {
-    "STM": 43.9939,
-    "CTRI": 23.984
-  },
+  "cash": 100.9928296,
+  "positions": {},
+  "marks": {},
   "day": {
     "date": "2026-12-16",
     "start_equity": 99.25066054,
@@ -200,6 +174,32 @@
       "gross_pnl": 0.859792,
       "fees": 0.00073,
       "net_pnl": 0.859062,
+      "exit_reason": "eod_flatten"
+    },
+    {
+      "trade_id": "T20261216-STM-e40c35",
+      "symbol": "STM",
+      "qty": 0.5781,
+      "entry_price": 43.24,
+      "entry_time": "2026-12-16T10:39:12.699142-05:00",
+      "exit_price": 44.041768,
+      "exit_time": "2026-12-16T15:45:08.446630-05:00",
+      "gross_pnl": 0.463502,
+      "fees": 0.000804,
+      "net_pnl": 0.462698,
+      "exit_reason": "eod_flatten"
+    },
+    {
+      "trade_id": "T20261216-CTRI-f13758",
+      "symbol": "CTRI",
+      "qty": 1.0926,
+      "entry_price": 22.88,
+      "entry_time": "2026-12-16T12:51:27.945603-05:00",
+      "exit_price": 24.051868,
+      "exit_time": "2026-12-16T15:45:08.448876-05:00",
+      "gross_pnl": 1.280383,
+      "fees": 0.000912,
+      "net_pnl": 1.279471,
       "exit_reason": "eod_flatten"
     }
   ]
