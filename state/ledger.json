@@ -18,15 +18,15 @@
       "entry_price": 22.88,
       "entry_time": "2026-12-16T12:51:27.945603-05:00",
       "stop_price": 21.964799999999997,
-      "high_water": 23.2051,
+      "high_water": 23.31,
       "trade_id": "T20261216-CTRI-f13758",
       "entry_fees": 0.0,
       "trail_active": false
     }
   },
   "marks": {
-    "STM": 43.0154,
-    "CTRI": 23.2051
+    "STM": 42.9655,
+    "CTRI": 23.31
   },
   "day": {
     "date": "2026-12-16",
