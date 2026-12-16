@@ -7,7 +7,7 @@
       "entry_price": 43.24,
       "entry_time": "2026-12-16T10:39:12.699142-05:00",
       "stop_price": 41.5104,
-      "high_water": 43.8641,
+      "high_water": 44.0139,
       "trade_id": "T20261216-STM-e40c35",
       "entry_fees": 0.0,
       "trail_active": false
@@ -17,16 +17,16 @@
       "qty": 1.0926,
       "entry_price": 22.88,
       "entry_time": "2026-12-16T12:51:27.945603-05:00",
-      "stop_price": 23.24993,
-      "high_water": 23.969,
+      "stop_price": 23.264480000000002,
+      "high_water": 23.984,
       "trade_id": "T20261216-CTRI-f13758",
       "entry_fees": 0.0,
       "trail_active": true
     }
   },
   "marks": {
-    "STM": 43.8641,
-    "CTRI": 23.6495
+    "STM": 43.9939,
+    "CTRI": 23.984
   },
   "day": {
     "date": "2026-12-16",
