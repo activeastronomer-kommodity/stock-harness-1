@@ -7,7 +7,7 @@
       "entry_price": 43.24,
       "entry_time": "2026-12-16T10:39:12.699142-05:00",
       "stop_price": 41.5104,
-      "high_water": 43.7992,
+      "high_water": 43.8641,
       "trade_id": "T20261216-STM-e40c35",
       "entry_fees": 0.0,
       "trail_active": false
@@ -25,8 +25,8 @@
     }
   },
   "marks": {
-    "STM": 43.7832,
-    "CTRI": 23.969
+    "STM": 43.8641,
+    "CTRI": 23.6495
   },
   "day": {
     "date": "2026-12-16",
