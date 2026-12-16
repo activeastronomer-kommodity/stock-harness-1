@@ -1,11 +1,25 @@
 {
-  "cash": 99.25066054,
-  "positions": {},
-  "marks": {},
+  "cash": 74.25361654,
+  "positions": {
+    "STM": {
+      "symbol": "STM",
+      "qty": 0.5781,
+      "entry_price": 43.24,
+      "entry_time": "2026-12-16T10:39:12.699142-05:00",
+      "stop_price": 41.5104,
+      "high_water": 43.24,
+      "trade_id": "T20261216-STM-e40c35",
+      "entry_fees": 0.0,
+      "trail_active": false
+    }
+  },
+  "marks": {
+    "STM": 43.24
+  },
   "day": {
     "date": "2026-12-16",
     "start_equity": 99.25066054,
-    "entries": 0,
+    "entries": 1,
     "halted": false,
     "spy_start": 691.94
   },
