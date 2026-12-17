@@ -1,45 +1,7 @@
 {
-  "cash": 25.9933036,
-  "positions": {
-    "BMNR": {
-      "symbol": "BMNR",
-      "qty": 2.2007,
-      "entry_price": 11.36,
-      "entry_time": "2026-12-17T09:51:13.292844-05:00",
-      "stop_price": 12.087461,
-      "high_water": 12.4613,
-      "trade_id": "T20261217-BMNR-195000",
-      "entry_fees": 0.0,
-      "trail_active": true
-    },
-    "IONQ": {
-      "symbol": "IONQ",
-      "qty": 0.7793,
-      "entry_price": 32.08,
-      "entry_time": "2026-12-17T09:54:07.565577-05:00",
-      "stop_price": 30.796799999999998,
-      "high_water": 33.2381,
-      "trade_id": "T20261217-IONQ-4417dd",
-      "entry_fees": 0.0,
-      "trail_active": false
-    },
-    "CRCL": {
-      "symbol": "CRCL",
-      "qty": 0.5795,
-      "entry_price": 43.14,
-      "entry_time": "2026-12-17T09:57:15.754873-05:00",
-      "stop_price": 41.4144,
-      "high_water": 44.6629,
-      "trade_id": "T20261217-CRCL-1b1fb2",
-      "entry_fees": 0.0,
-      "trail_active": false
-    }
-  },
-  "marks": {
-    "BMNR": 12.4613,
-    "IONQ": 33.2301,
-    "CRCL": 44.6629
-  },
+  "cash": 104.82767995,
+  "positions": {},
+  "marks": {},
   "day": {
     "date": "2026-12-17",
     "start_equity": 100.9928296,
@@ -238,6 +200,45 @@
       "gross_pnl": 1.280383,
       "fees": 0.000912,
       "net_pnl": 1.279471,
+      "exit_reason": "eod_flatten"
+    },
+    {
+      "trade_id": "T20261217-BMNR-195000",
+      "symbol": "BMNR",
+      "qty": 2.2007,
+      "entry_price": 11.36,
+      "entry_time": "2026-12-17T09:51:13.292844-05:00",
+      "exit_price": 12.489952,
+      "exit_time": "2026-12-17T15:45:04.370910-05:00",
+      "gross_pnl": 2.486685,
+      "fees": 0.001129,
+      "net_pnl": 2.485556,
+      "exit_reason": "eod_flatten"
+    },
+    {
+      "trade_id": "T20261217-IONQ-4417dd",
+      "symbol": "IONQ",
+      "qty": 0.7793,
+      "entry_price": 32.08,
+      "entry_time": "2026-12-17T09:54:07.565577-05:00",
+      "exit_price": 32.779302,
+      "exit_time": "2026-12-17T15:45:04.374661-05:00",
+      "gross_pnl": 0.544966,
+      "fees": 0.00084,
+      "net_pnl": 0.544126,
+      "exit_reason": "eod_flatten"
+    },
+    {
+      "trade_id": "T20261217-CRCL-1b1fb2",
+      "symbol": "CRCL",
+      "qty": 0.5795,
+      "entry_price": 43.14,
+      "entry_time": "2026-12-17T09:57:15.754873-05:00",
+      "exit_price": 44.530823,
+      "exit_time": "2026-12-17T15:45:04.377117-05:00",
+      "gross_pnl": 0.805982,
+      "fees": 0.000814,
+      "net_pnl": 0.805168,
       "exit_reason": "eod_flatten"
     }
   ]
