@@ -12,6 +12,10 @@ def floor_to(x: float, step: float) -> float:
     return math.floor(x / step + 1e-9) * step
 
 
+def ceil_to(x: float, step: float) -> float:
+    return math.ceil(x / step - 1e-9) * step
+
+
 class RuleStrategy:
     def __init__(self, slippage_pct: float, whole_shares: bool = False):
         self.slip = slippage_pct / 100.0
@@ -19,7 +23,11 @@ class RuleStrategy:
 
     def entry_for(self, cand, cash: float) -> OrderRequest | None:
         q = cand.quote
-        limit = max(q.ask, floor_to(q.ask * (1 + self.slip), 0.01))
+        # Round UP so the limit never caps the assumed slippage (rounding down let
+        # some dry-run buys fill at the bare ask), but stay within the guardrail's
+        # max-above-ask cap.
+        cap = floor_to(q.ask * (1 + rules.MAX_LIMIT_ABOVE_ASK_PCT / 100), 0.01)
+        limit = max(q.ask, min(ceil_to(q.ask * (1 + self.slip), 0.01), cap))
         budget = min(rules.MAX_NOTIONAL_PER_TRADE, cash - rules.MIN_CASH_RESERVE)
         if budget <= 0 or limit <= 0:
             return None

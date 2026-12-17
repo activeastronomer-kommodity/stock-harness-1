@@ -115,3 +115,18 @@ def test_executor_refuses_buy_on_synthetic_quote():
     _, ap = gate.review(mk_order())
     r = ex.execute(ap, mk_quote(timestamp=clock.now(), synthetic_book=True))
     assert r.status == "rejected" and r.reason == "synthetic_quote_buy"
+
+
+@pytest.mark.parametrize("ask", [10.00, 11.36, 19.99, 32.07, 43.12, 250.55, 999.99])
+def test_entry_limit_always_charges_full_slippage_and_passes_guardrail(ask):
+    from harness.strategy import RuleStrategy
+    from harness.scanner import Candidate
+    from harness.guardrails import compute_signal, evaluate
+    from conftest import mk_ctx
+    q = mk_quote(price=ask, bid=round(ask * 0.9995, 4), ask=ask, prev_close=ask / 1.06, vwap=ask * 0.99,
+                 avg_volume=10e6 if ask < 25 else 5e6)
+    c = Candidate(q, compute_signal(q, NOW, market_session(NOW.date())), (), False)
+    o = RuleStrategy(slippage_pct=0.05).entry_for(c, cash=100.0)
+    assert evaluate(o, mk_ctx(quote=q)).approved, evaluate(o, mk_ctx(quote=q)).violations
+    fill = min(o.limit_price, ask * 1.0005)
+    assert fill == pytest.approx(ask * 1.0005)      # full assumed slippage charged
