@@ -6,8 +6,8 @@
       "qty": 2.2007,
       "entry_price": 11.36,
       "entry_time": "2026-12-17T09:51:13.292844-05:00",
-      "stop_price": 12.029358,
-      "high_water": 12.4014,
+      "stop_price": 12.087461,
+      "high_water": 12.4613,
       "trade_id": "T20261217-BMNR-195000",
       "entry_fees": 0.0,
       "trail_active": true
@@ -18,7 +18,7 @@
       "entry_price": 32.08,
       "entry_time": "2026-12-17T09:54:07.565577-05:00",
       "stop_price": 30.796799999999998,
-      "high_water": 32.8157,
+      "high_water": 33.2381,
       "trade_id": "T20261217-IONQ-4417dd",
       "entry_fees": 0.0,
       "trail_active": false
@@ -29,16 +29,16 @@
       "entry_price": 43.14,
       "entry_time": "2026-12-17T09:57:15.754873-05:00",
       "stop_price": 41.4144,
-      "high_water": 44.633,
+      "high_water": 44.6629,
       "trade_id": "T20261217-CRCL-1b1fb2",
       "entry_fees": 0.0,
       "trail_active": false
     }
   },
   "marks": {
-    "BMNR": 12.3714,
-    "IONQ": 32.8157,
-    "CRCL": 44.3833
+    "BMNR": 12.4613,
+    "IONQ": 33.2301,
+    "CRCL": 44.6629
   },
   "day": {
     "date": "2026-12-17",
