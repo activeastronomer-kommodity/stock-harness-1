@@ -29,16 +29,16 @@
       "entry_price": 35.687835,
       "entry_time": "2026-12-18T10:41:13.617662-05:00",
       "stop_price": 34.2603216,
-      "high_water": 36.2406,
+      "high_water": 36.3654,
       "trade_id": "T20261218-IONQ-d430b5",
       "entry_fees": 0.0,
       "trail_active": false
     }
   },
   "marks": {
-    "RDDT": 108.9363,
-    "RBRK": 126.3252,
-    "IONQ": 35.956
+    "RDDT": 108.2224,
+    "RBRK": 127.2289,
+    "IONQ": 36.3654
   },
   "day": {
     "date": "2026-12-18",
