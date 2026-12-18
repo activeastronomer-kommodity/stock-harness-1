@@ -7,7 +7,7 @@
       "entry_price": 104.55225,
       "entry_time": "2026-12-18T10:28:06.106292-05:00",
       "stop_price": 100.37016,
-      "high_water": 106.485,
+      "high_water": 106.8495,
       "trade_id": "T20261218-RDDT-1c76e4",
       "entry_fees": 0.0,
       "trail_active": false
@@ -29,16 +29,16 @@
       "entry_price": 35.687835,
       "entry_time": "2026-12-18T10:41:13.617662-05:00",
       "stop_price": 34.2603216,
-      "high_water": 35.7862,
+      "high_water": 36.2406,
       "trade_id": "T20261218-IONQ-d430b5",
       "entry_fees": 0.0,
       "trail_active": false
     }
   },
   "marks": {
-    "RDDT": 106.3353,
-    "RBRK": 125.3118,
-    "IONQ": 35.7862
+    "RDDT": 106.8495,
+    "RBRK": 126.3602,
+    "IONQ": 35.7064
   },
   "day": {
     "date": "2026-12-18",
