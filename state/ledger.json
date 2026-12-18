@@ -7,7 +7,7 @@
       "entry_price": 104.55225,
       "entry_time": "2026-12-18T10:28:06.106292-05:00",
       "stop_price": 100.37016,
-      "high_water": 106.2504,
+      "high_water": 106.4052,
       "trade_id": "T20261218-RDDT-1c76e4",
       "entry_fees": 0.0,
       "trail_active": false
@@ -36,9 +36,9 @@
     }
   },
   "marks": {
-    "RDDT": 106.2504,
-    "RBRK": 127.0192,
-    "IONQ": 35.0474
+    "RDDT": 106.4052,
+    "RBRK": 127.0591,
+    "IONQ": 35.277
   },
   "day": {
     "date": "2026-12-18",
