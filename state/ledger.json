@@ -1,11 +1,25 @@
 {
-  "cash": 104.82767995,
-  "positions": {},
-  "marks": {},
+  "cash": 79.8396922,
+  "positions": {
+    "RDDT": {
+      "symbol": "RDDT",
+      "qty": 0.239,
+      "entry_price": 104.55225,
+      "entry_time": "2026-12-18T10:28:06.106292-05:00",
+      "stop_price": 100.37016,
+      "high_water": 105.7711,
+      "trade_id": "T20261218-RDDT-1c76e4",
+      "entry_fees": 0.0,
+      "trail_active": false
+    }
+  },
+  "marks": {
+    "RDDT": 105.7711
+  },
   "day": {
     "date": "2026-12-18",
     "start_equity": 104.82767995,
-    "entries": 0,
+    "entries": 1,
     "halted": false,
     "spy_start": 719.14
   },
