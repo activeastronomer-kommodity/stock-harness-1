@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-18",
+  "mode": "dry_run",
+  "trades": [
+    {
+      "trade_id": "T20261218-RDDT-1c76e4",
+      "symbol": "RDDT",
+      "qty": 0.239,
+      "entry_price": 104.55225,
+      "entry_time": "2026-12-18T10:28:06.106292-05:00",
+      "exit_price": 108.093426,
+      "exit_time": "2026-12-18T15:45:02.516515-05:00",
+      "gross_pnl": 0.846341,
+      "fees": 0.000758,
+      "net_pnl": 0.845583,
+      "exit_reason": "eod_flatten"
+    },
+    {
+      "trade_id": "T20261218-RBRK-b6f6d1",
+      "symbol": "RBRK",
+      "qty": 0.1954,
+      "entry_price": 127.92393,
+      "entry_time": "2026-12-18T10:33:07.066824-05:00",
+      "exit_price": 129.360887,
+      "exit_time": "2026-12-18T15:45:02.520219-05:00",
+      "gross_pnl": 0.280781,
+      "fees": 0.000735,
+      "net_pnl": 0.280046,
+      "exit_reason": "eod_flatten"
+    },
+    {
+      "trade_id": "T20261218-IONQ-d430b5",
+      "symbol": "IONQ",
+      "qty": 0.7004,
+      "entry_price": 35.687835,
+      "entry_time": "2026-12-18T10:41:13.617662-05:00",
+      "exit_price": 36.337222,
+      "exit_time": "2026-12-18T15:45:02.522106-05:00",
+      "gross_pnl": 0.454831,
+      "fees": 0.000824,
+      "net_pnl": 0.454007,
+      "exit_reason": "eod_flatten"
+    }
+  ],
+  "n_trades": 3,
+  "wins": 3,
+  "losses": 0,
+  "win_rate": 1.0,
+  "pnl_after_costs": 1.5796,
+  "costs": {
+    "fees": 0.0023,
+    "slippage": 0.0758,
+    "total": 0.0781
+  },
+  "start_equity": 104.82767995,
+  "end_equity": 106.4073,
+  "open_positions_at_report": [],
+  "spy": {
+    "start": 719.14,
+    "end": 726.855,
+    "return_pct": 1.0728,
+    "buy_hold_pnl": 1.1246
+  },
+  "vs_spy": 0.455,
+  "since_inception": {
+    "start_date": "2026-12-07",
+    "start_equity": 100.0,
+    "pnl": 6.4073,
+    "spy_buy_hold_pnl": 0.2904
+  },
+  "guardrail_rejections": {
+    "spread_too_wide": 39
+  },
+  "news_blocked": [
+    "APP",
+    "BB",
+    "CCL",
+    "KMX",
+    "NET",
+    "PANW",
+    "PL",
+    "SYY",
+    "TSLA"
+  ],
+  "halts": [],
+  "health_errors": [],
+  "log_integrity": "ok (33951 records)"
+}
