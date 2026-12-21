@@ -3,15 +3,15 @@
   "positions": {},
   "marks": {},
   "day": {
-    "date": "2026-12-18",
-    "start_equity": 104.82767995,
-    "entries": 3,
+    "date": "2026-12-21",
+    "start_equity": 106.40731607,
+    "entries": 0,
     "halted": false,
-    "spy_start": 719.14
+    "spy_start": 731.34
   },
   "week": {
-    "iso": "2026-W51",
-    "start_equity": 99.61132401
+    "iso": "2026-W52",
+    "start_equity": 106.40731607
   },
   "halts": {},
   "inception": {
