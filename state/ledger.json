@@ -1,17 +1,6 @@
 {
-  "cash": 56.42323252,
+  "cash": 55.38723488,
   "positions": {
-    "OKLO": {
-      "symbol": "OKLO",
-      "qty": 1.0566,
-      "entry_price": 23.65182,
-      "entry_time": "2026-12-21T09:47:04.717977-05:00",
-      "stop_price": 22.7057472,
-      "high_water": 23.65182,
-      "trade_id": "T20261221-OKLO-1f895a",
-      "entry_fees": 0.0,
-      "trail_active": false
-    },
     "PL": {
       "symbol": "PL",
       "qty": 1.7972,
@@ -22,16 +11,27 @@
       "trade_id": "T20261221-PL-939fa3",
       "entry_fees": 0.0,
       "trail_active": false
+    },
+    "XPEV": {
+      "symbol": "XPEV",
+      "qty": 2.4727,
+      "entry_price": 10.10505,
+      "entry_time": "2026-12-21T10:01:06.066787-05:00",
+      "stop_price": 9.700848,
+      "high_water": 10.1148,
+      "trade_id": "T20261221-XPEV-eac712",
+      "entry_fees": 0.0,
+      "trail_active": false
     }
   },
   "marks": {
-    "OKLO": 23.2051,
-    "PL": 14.009
+    "PL": 13.6844,
+    "XPEV": 10.0499
   },
   "day": {
     "date": "2026-12-21",
     "start_equity": 106.40731607,
-    "entries": 2,
+    "entries": 3,
     "halted": false,
     "spy_start": 731.34
   },
@@ -305,6 +305,19 @@
       "fees": 0.000824,
       "net_pnl": 0.454007,
       "exit_reason": "eod_flatten"
+    },
+    {
+      "trade_id": "T20261221-OKLO-1f895a",
+      "symbol": "OKLO",
+      "qty": 1.0566,
+      "entry_price": 23.65182,
+      "entry_time": "2026-12-21T09:47:04.717977-05:00",
+      "exit_price": 22.66856,
+      "exit_time": "2026-12-21T10:04:49.126027-05:00",
+      "gross_pnl": -1.038913,
+      "fees": 0.000841,
+      "net_pnl": -1.039754,
+      "exit_reason": "stop_loss"
     }
   ]
 }
