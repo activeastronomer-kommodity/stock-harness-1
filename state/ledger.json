@@ -7,7 +7,7 @@
       "entry_price": 13.90695,
       "entry_time": "2026-12-21T09:48:03.793464-05:00",
       "stop_price": 13.350672,
-      "high_water": 14.009,
+      "high_water": 14.0239,
       "trade_id": "T20261221-PL-939fa3",
       "entry_fees": 0.0,
       "trail_active": false
@@ -25,8 +25,8 @@
     }
   },
   "marks": {
-    "PL": 13.6495,
-    "XPEV": 10.1597
+    "PL": 14.0239,
+    "XPEV": 10.1358
   },
   "day": {
     "date": "2026-12-21",
