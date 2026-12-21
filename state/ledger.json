@@ -1,33 +1,7 @@
 {
-  "cash": 55.38723488,
-  "positions": {
-    "PL": {
-      "symbol": "PL",
-      "qty": 1.7972,
-      "entry_price": 13.90695,
-      "entry_time": "2026-12-21T09:48:03.793464-05:00",
-      "stop_price": 13.350672,
-      "high_water": 14.0988,
-      "trade_id": "T20261221-PL-939fa3",
-      "entry_fees": 0.0,
-      "trail_active": false
-    },
-    "XPEV": {
-      "symbol": "XPEV",
-      "qty": 2.4727,
-      "entry_price": 10.10505,
-      "entry_time": "2026-12-21T10:01:06.066787-05:00",
-      "stop_price": 9.700848,
-      "high_water": 10.1597,
-      "trade_id": "T20261221-XPEV-eac712",
-      "entry_fees": 0.0,
-      "trail_active": false
-    }
-  },
-  "marks": {
-    "PL": 14.0988,
-    "XPEV": 10.1068
-  },
+  "cash": 105.5858539,
+  "positions": {},
+  "marks": {},
   "day": {
     "date": "2026-12-21",
     "start_equity": 106.40731607,
@@ -318,6 +292,32 @@
       "fees": 0.000841,
       "net_pnl": -1.039754,
       "exit_reason": "stop_loss"
+    },
+    {
+      "trade_id": "T20261221-PL-939fa3",
+      "symbol": "PL",
+      "qty": 1.7972,
+      "entry_price": 13.90695,
+      "entry_time": "2026-12-21T09:48:03.793464-05:00",
+      "exit_price": 14.036878,
+      "exit_time": "2026-12-21T15:45:02.416165-05:00",
+      "gross_pnl": 0.233507,
+      "fees": 0.001,
+      "net_pnl": 0.232507,
+      "exit_reason": "eod_flatten"
+    },
+    {
+      "trade_id": "T20261221-XPEV-eac712",
+      "symbol": "XPEV",
+      "qty": 2.4727,
+      "entry_price": 10.10505,
+      "entry_time": "2026-12-21T10:01:06.066787-05:00",
+      "exit_price": 10.099748,
+      "exit_time": "2026-12-21T15:45:02.419476-05:00",
+      "gross_pnl": -0.01311,
+      "fees": 0.001105,
+      "net_pnl": -0.014215,
+      "exit_reason": "eod_flatten"
     }
   ]
 }
