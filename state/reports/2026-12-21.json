@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-21",
+  "mode": "dry_run",
+  "trades": [
+    {
+      "trade_id": "T20261221-OKLO-1f895a",
+      "symbol": "OKLO",
+      "qty": 1.0566,
+      "entry_price": 23.65182,
+      "entry_time": "2026-12-21T09:47:04.717977-05:00",
+      "exit_price": 22.66856,
+      "exit_time": "2026-12-21T10:04:49.126027-05:00",
+      "gross_pnl": -1.038913,
+      "fees": 0.000841,
+      "net_pnl": -1.039754,
+      "exit_reason": "stop_loss"
+    },
+    {
+      "trade_id": "T20261221-PL-939fa3",
+      "symbol": "PL",
+      "qty": 1.7972,
+      "entry_price": 13.90695,
+      "entry_time": "2026-12-21T09:48:03.793464-05:00",
+      "exit_price": 14.036878,
+      "exit_time": "2026-12-21T15:45:02.416165-05:00",
+      "gross_pnl": 0.233507,
+      "fees": 0.001,
+      "net_pnl": 0.232507,
+      "exit_reason": "eod_flatten"
+    },
+    {
+      "trade_id": "T20261221-XPEV-eac712",
+      "symbol": "XPEV",
+      "qty": 2.4727,
+      "entry_price": 10.10505,
+      "entry_time": "2026-12-21T10:01:06.066787-05:00",
+      "exit_price": 10.099748,
+      "exit_time": "2026-12-21T15:45:02.419476-05:00",
+      "gross_pnl": -0.01311,
+      "fees": 0.001105,
+      "net_pnl": -0.014215,
+      "exit_reason": "eod_flatten"
+    }
+  ],
+  "n_trades": 3,
+  "wins": 1,
+  "losses": 2,
+  "win_rate": 0.3333333333333333,
+  "pnl_after_costs": -0.8215,
+  "costs": {
+    "fees": 0.0029,
+    "slippage": 0.0746,
+    "total": 0.0775
+  },
+  "start_equity": 106.40731607,
+  "end_equity": 105.5859,
+  "open_positions_at_report": [],
+  "spy": {
+    "start": 731.34,
+    "end": 731.41,
+    "return_pct": 0.0096,
+    "buy_hold_pnl": 0.0102
+  },
+  "vs_spy": -0.8316,
+  "since_inception": {
+    "start_date": "2026-12-07",
+    "start_equity": 100.0,
+    "pnl": 5.5859,
+    "spy_buy_hold_pnl": 0.9189
+  },
+  "guardrail_rejections": {
+    "price_below_min": 1,
+    "spread_too_wide": 4
+  },
+  "news_blocked": [
+    "AGLT",
+    "ASTS",
+    "GOOGL"
+  ],
+  "halts": [],
+  "health_errors": [],
+  "log_integrity": "ok (30663 records)"
+}
