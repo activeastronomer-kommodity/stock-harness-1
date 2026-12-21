@@ -1,11 +1,37 @@
 {
-  "cash": 106.40731607,
-  "positions": {},
-  "marks": {},
+  "cash": 56.42323252,
+  "positions": {
+    "OKLO": {
+      "symbol": "OKLO",
+      "qty": 1.0566,
+      "entry_price": 23.65182,
+      "entry_time": "2026-12-21T09:47:04.717977-05:00",
+      "stop_price": 22.7057472,
+      "high_water": 23.65182,
+      "trade_id": "T20261221-OKLO-1f895a",
+      "entry_fees": 0.0,
+      "trail_active": false
+    },
+    "PL": {
+      "symbol": "PL",
+      "qty": 1.7972,
+      "entry_price": 13.90695,
+      "entry_time": "2026-12-21T09:48:03.793464-05:00",
+      "stop_price": 13.350672,
+      "high_water": 14.009,
+      "trade_id": "T20261221-PL-939fa3",
+      "entry_fees": 0.0,
+      "trail_active": false
+    }
+  },
+  "marks": {
+    "OKLO": 23.2051,
+    "PL": 14.009
+  },
   "day": {
     "date": "2026-12-21",
     "start_equity": 106.40731607,
-    "entries": 0,
+    "entries": 2,
     "halted": false,
     "spy_start": 731.34
   },
