@@ -1,11 +1,25 @@
 {
-  "cash": 105.5858539,
-  "positions": {},
-  "marks": {},
+  "cash": 80.59185114,
+  "positions": {
+    "AMRZ": {
+      "symbol": "AMRZ",
+      "qty": 0.5476,
+      "entry_price": 45.64281,
+      "entry_time": "2026-12-22T09:46:01.031622-05:00",
+      "stop_price": 43.8170976,
+      "high_water": 45.64281,
+      "trade_id": "T20261222-AMRZ-4287ed",
+      "entry_fees": 0.0,
+      "trail_active": false
+    }
+  },
+  "marks": {
+    "AMRZ": 45.64281
+  },
   "day": {
     "date": "2026-12-22",
     "start_equity": 105.5858539,
-    "entries": 0,
+    "entries": 1,
     "halted": false,
     "spy_start": 728.93
   },
