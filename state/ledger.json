@@ -1,21 +1,7 @@
 {
-  "cash": 80.07332087,
-  "positions": {
-    "AMRZ": {
-      "symbol": "AMRZ",
-      "qty": 0.5476,
-      "entry_price": 45.64281,
-      "entry_time": "2026-12-22T09:46:01.031622-05:00",
-      "stop_price": 43.8170976,
-      "high_water": 45.64281,
-      "trade_id": "T20261222-AMRZ-4287ed",
-      "entry_fees": 0.0,
-      "trail_active": false
-    }
-  },
-  "marks": {
-    "AMRZ": 45.1122
-  },
+  "cash": 104.78278807,
+  "positions": {},
+  "marks": {},
   "day": {
     "date": "2026-12-22",
     "start_equity": 105.5858539,
@@ -358,6 +344,19 @@
       "fees": 0.000766,
       "net_pnl": -1.027287,
       "exit_reason": "stop_loss"
+    },
+    {
+      "trade_id": "T20261222-AMRZ-4287ed",
+      "symbol": "AMRZ",
+      "qty": 0.5476,
+      "entry_price": 45.64281,
+      "entry_time": "2026-12-22T09:46:01.031622-05:00",
+      "exit_price": 45.124626,
+      "exit_time": "2026-12-22T15:45:00.475857-05:00",
+      "gross_pnl": -0.283758,
+      "fees": 0.000778,
+      "net_pnl": -0.284536,
+      "exit_reason": "eod_flatten"
     }
   ]
 }
