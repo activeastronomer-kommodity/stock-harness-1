@@ -1,33 +1,7 @@
 {
-  "cash": 54.79248941,
-  "positions": {
-    "TECK": {
-      "symbol": "TECK",
-      "qty": 0.5129,
-      "entry_price": 48.734355,
-      "entry_time": "2026-12-23T09:45:06.180483-05:00",
-      "stop_price": 46.7849808,
-      "high_water": 49.0124,
-      "trade_id": "T20261223-TECK-216a1d",
-      "entry_fees": 0.0,
-      "trail_active": false
-    },
-    "MP": {
-      "symbol": "MP",
-      "qty": 0.5841,
-      "entry_price": 42.791385,
-      "entry_time": "2026-12-23T09:48:02.866366-05:00",
-      "stop_price": 43.952543,
-      "high_water": 45.3119,
-      "trade_id": "T20261223-MP-596915",
-      "entry_fees": 0.0,
-      "trail_active": true
-    }
-  },
-  "marks": {
-    "TECK": 48.1776,
-    "MP": 45.3119
-  },
+  "cash": 105.31575474,
+  "positions": {},
+  "marks": {},
   "day": {
     "date": "2026-12-23",
     "start_equity": 104.78278807,
@@ -382,6 +356,32 @@
       "gross_pnl": -0.283758,
       "fees": 0.000778,
       "net_pnl": -0.284536,
+      "exit_reason": "eod_flatten"
+    },
+    {
+      "trade_id": "T20261223-MP-596915",
+      "symbol": "MP",
+      "qty": 0.5841,
+      "entry_price": 42.791385,
+      "entry_time": "2026-12-23T09:48:02.866366-05:00",
+      "exit_price": 43.822178,
+      "exit_time": "2026-12-23T15:42:58.291428-05:00",
+      "gross_pnl": 0.602086,
+      "fees": 0.000809,
+      "net_pnl": 0.601277,
+      "exit_reason": "trailing_stop"
+    },
+    {
+      "trade_id": "T20261223-TECK-216a1d",
+      "symbol": "TECK",
+      "qty": 0.5129,
+      "entry_price": 48.734355,
+      "entry_time": "2026-12-23T09:45:06.180483-05:00",
+      "exit_price": 48.602687,
+      "exit_time": "2026-12-23T15:45:00.294351-05:00",
+      "gross_pnl": -0.067533,
+      "fees": 0.000778,
+      "net_pnl": -0.068311,
       "exit_reason": "eod_flatten"
     }
   ]
