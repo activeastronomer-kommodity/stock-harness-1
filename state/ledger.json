@@ -17,16 +17,16 @@
       "qty": 0.5841,
       "entry_price": 42.791385,
       "entry_time": "2026-12-23T09:48:02.866366-05:00",
-      "stop_price": 43.652328,
-      "high_water": 45.0024,
+      "stop_price": 43.739531,
+      "high_water": 45.0923,
       "trade_id": "T20261223-MP-596915",
       "entry_fees": 0.0,
       "trail_active": true
     }
   },
   "marks": {
-    "TECK": 48.0977,
-    "MP": 45.0024
+    "TECK": 48.2076,
+    "MP": 45.0923
   },
   "day": {
     "date": "2026-12-23",
