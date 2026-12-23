@@ -11,6 +11,11 @@ from .data.base import DataError, MarketData
 from .guardrails import compute_signal, universe_violations
 from .models import Quote, SignalResult
 
+# Widespread staleness must persist this many consecutive scans (~1 min apart)
+# before it latches the day. One lagging Yahoo batch is not a dead feed, and
+# stale rows are already ineligible on every scan, so nothing trades meanwhile.
+STALE_SCANS_TO_LATCH = 3
+
 
 @dataclass(frozen=True)
 class Candidate:
@@ -33,6 +38,7 @@ class Scanner:
     def __init__(self, market: MarketData, clock, health, logger=None):
         self.market, self.clock, self.health, self.logger = market, clock, health, logger
         self.last: dict[str, Quote] = {}
+        self.stale_streak = 0
 
     def scan(self, session: Session) -> list[Candidate]:
         try:
@@ -53,7 +59,16 @@ class Scanner:
         tradable = [c for c in out if not c.universe_reasons]
         n_stale = sum(c.stale for c in tradable)
         if tradable and n_stale * 2 >= len(tradable) and n_stale >= 2:
-            self.health.record("stale_data", "scanner", f"{n_stale}/{len(tradable)} universe quotes stale")
+            self.stale_streak += 1
+            if self.logger:
+                self.logger.log("stale_scan", n_stale=n_stale, n_tradable=len(tradable),
+                                streak=self.stale_streak)
+            if self.stale_streak >= STALE_SCANS_TO_LATCH:
+                self.health.record("stale_data", "scanner",
+                                   f"{n_stale}/{len(tradable)} universe quotes stale "
+                                   f"for {self.stale_streak} consecutive scans")
+        elif tradable:
+            self.stale_streak = 0
         out.sort(key=lambda c: c.score, reverse=True)
         if self.logger:
             self.logger.log("scan", n_quotes=len(quotes), n_eligible=sum(c.eligible for c in out),

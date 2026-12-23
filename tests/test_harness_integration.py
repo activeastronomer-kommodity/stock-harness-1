@@ -187,3 +187,30 @@ def test_persistently_stale_position_quote_halts_entries(tmp_path):
                                   for s, q in orig(syms).items()}
     h.run_day()
     assert any(e["kind"] == "stale_data" for e in events(tmp_path, "health_error"))
+
+
+def _scanner(tmp_path):
+    from harness.scanner import Scanner
+    clock = SimClock(datetime.combine(DAY, time(11, 0), ET))
+    log = jl.JsonlLogger(tmp_path / "s.jsonl", clock)
+    health = HealthMonitor(log)
+    market = FakeMarket(clock, DAY, seed=7)
+    return Scanner(market, clock, health, log), market, clock, health, market_session(DAY)
+
+
+def test_one_stale_batch_does_not_latch_the_day(tmp_path):
+    from harness.scanner import STALE_SCANS_TO_LATCH
+    sc, market, clock, health, sess = _scanner(tmp_path)
+    all_syms = {s.symbol for s in default_universe()}
+    for i in range(10):                         # a blip every other scan never builds a streak
+        market.stale_symbols = all_syms if i % 2 else set()
+        cands = sc.scan(sess)
+        if i % 2:
+            assert not any(c.eligible for c in cands)   # stale rows still never tradable
+        clock.sleep(60)
+    assert health.ok
+    market.stale_symbols = all_syms             # a feed that stays stale does latch
+    for _ in range(STALE_SCANS_TO_LATCH):
+        sc.scan(sess)
+        clock.sleep(60)
+    assert not health.ok
