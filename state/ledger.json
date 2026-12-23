@@ -1,11 +1,37 @@
 {
-  "cash": 104.78278807,
-  "positions": {},
-  "marks": {},
+  "cash": 54.79248941,
+  "positions": {
+    "TECK": {
+      "symbol": "TECK",
+      "qty": 0.5129,
+      "entry_price": 48.734355,
+      "entry_time": "2026-12-23T09:45:06.180483-05:00",
+      "stop_price": 46.7849808,
+      "high_water": 48.8965,
+      "trade_id": "T20261223-TECK-216a1d",
+      "entry_fees": 0.0,
+      "trail_active": false
+    },
+    "MP": {
+      "symbol": "MP",
+      "qty": 0.5841,
+      "entry_price": 42.791385,
+      "entry_time": "2026-12-23T09:48:02.866366-05:00",
+      "stop_price": 41.0797296,
+      "high_water": 44.1836,
+      "trade_id": "T20261223-MP-596915",
+      "entry_fees": 0.0,
+      "trail_active": false
+    }
+  },
+  "marks": {
+    "TECK": 48.6869,
+    "MP": 44.1836
+  },
   "day": {
     "date": "2026-12-23",
     "start_equity": 104.78278807,
-    "entries": 0,
+    "entries": 2,
     "halted": false,
     "spy_start": 728.69
   },
