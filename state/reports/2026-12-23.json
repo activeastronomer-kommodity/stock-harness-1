@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-23",
+  "mode": "dry_run",
+  "trades": [
+    {
+      "trade_id": "T20261223-MP-596915",
+      "symbol": "MP",
+      "qty": 0.5841,
+      "entry_price": 42.791385,
+      "entry_time": "2026-12-23T09:48:02.866366-05:00",
+      "exit_price": 43.822178,
+      "exit_time": "2026-12-23T15:42:58.291428-05:00",
+      "gross_pnl": 0.602086,
+      "fees": 0.000809,
+      "net_pnl": 0.601277,
+      "exit_reason": "trailing_stop"
+    },
+    {
+      "trade_id": "T20261223-TECK-216a1d",
+      "symbol": "TECK",
+      "qty": 0.5129,
+      "entry_price": 48.734355,
+      "entry_time": "2026-12-23T09:45:06.180483-05:00",
+      "exit_price": 48.602687,
+      "exit_time": "2026-12-23T15:45:00.294351-05:00",
+      "gross_pnl": -0.067533,
+      "fees": 0.000778,
+      "net_pnl": -0.068311,
+      "exit_reason": "eod_flatten"
+    }
+  ],
+  "n_trades": 2,
+  "wins": 1,
+  "losses": 1,
+  "win_rate": 0.5,
+  "pnl_after_costs": 0.533,
+  "costs": {
+    "fees": 0.0016,
+    "slippage": 0.0503,
+    "total": 0.0518
+  },
+  "start_equity": 104.78278807,
+  "end_equity": 105.3158,
+  "open_positions_at_report": [],
+  "spy": {
+    "start": 728.69,
+    "end": 734.317,
+    "return_pct": 0.7722,
+    "buy_hold_pnl": 0.8091
+  },
+  "vs_spy": -0.2762,
+  "since_inception": {
+    "start_date": "2026-12-07",
+    "start_equity": 100.0,
+    "pnl": 5.3158,
+    "spy_buy_hold_pnl": 1.32
+  },
+  "guardrail_rejections": {
+    "spread_too_wide": 2,
+    "signal_rvol_below_min": 1
+  },
+  "news_blocked": [
+    "AGLT",
+    "SPCX"
+  ],
+  "halts": [],
+  "health_errors": [
+    "stale_data:scanner"
+  ],
+  "log_integrity": "ok (1568 records)"
+}
