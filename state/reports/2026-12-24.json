@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-24",
+  "mode": "dry_run",
+  "trades": [],
+  "n_trades": 0,
+  "wins": 0,
+  "losses": 0,
+  "win_rate": null,
+  "pnl_after_costs": 0,
+  "costs": {
+    "fees": 0,
+    "slippage": 0,
+    "total": 0
+  },
+  "start_equity": 105.31575474,
+  "end_equity": 105.3158,
+  "open_positions_at_report": [],
+  "spy": {
+    "start": 736.655,
+    "end": 740.11,
+    "return_pct": 0.469,
+    "buy_hold_pnl": 0.4939
+  },
+  "vs_spy": -0.4939,
+  "since_inception": {
+    "start_date": "2026-12-07",
+    "start_equity": 100.0,
+    "pnl": 5.3158,
+    "spy_buy_hold_pnl": 2.1194
+  },
+  "guardrail_rejections": {},
+  "news_blocked": [
+    "AGLT"
+  ],
+  "halts": [],
+  "health_errors": [],
+  "log_integrity": "ok (6838 records)"
+}
