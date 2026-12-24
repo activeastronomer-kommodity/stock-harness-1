@@ -3,11 +3,11 @@
   "positions": {},
   "marks": {},
   "day": {
-    "date": "2026-12-23",
-    "start_equity": 104.78278807,
-    "entries": 2,
+    "date": "2026-12-24",
+    "start_equity": 105.31575474,
+    "entries": 0,
     "halted": false,
-    "spy_start": 728.69
+    "spy_start": 736.655
   },
   "week": {
     "iso": "2026-W52",
