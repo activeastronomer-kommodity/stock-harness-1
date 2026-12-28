@@ -7,14 +7,14 @@
       "entry_price": 42.26112,
       "entry_time": "2026-12-28T12:18:03.763041-05:00",
       "stop_price": 40.5706752,
-      "high_water": 42.9155,
+      "high_water": 42.9285,
       "trade_id": "T20261228-MP-4aeadc",
       "entry_fees": 0.0,
       "trail_active": false
     }
   },
   "marks": {
-    "MP": 42.9155
+    "MP": 42.9285
   },
   "day": {
     "date": "2026-12-28",
