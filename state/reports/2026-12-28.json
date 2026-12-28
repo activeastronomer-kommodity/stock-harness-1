@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-28",
+  "mode": "dry_run",
+  "trades": [
+    {
+      "trade_id": "T20261228-MP-4aeadc",
+      "symbol": "MP",
+      "qty": 0.5914,
+      "entry_price": 42.26112,
+      "entry_time": "2026-12-28T12:18:03.763041-05:00",
+      "exit_price": 42.010884,
+      "exit_time": "2026-12-28T15:45:00.398158-05:00",
+      "gross_pnl": -0.14799,
+      "fees": 0.000789,
+      "net_pnl": -0.148779,
+      "exit_reason": "eod_flatten"
+    }
+  ],
+  "n_trades": 1,
+  "wins": 0,
+  "losses": 1,
+  "win_rate": 0.0,
+  "pnl_after_costs": -0.1488,
+  "costs": {
+    "fees": 0.0008,
+    "slippage": 0.0249,
+    "total": 0.0257
+  },
+  "start_equity": 105.31575474,
+  "end_equity": 105.167,
+  "open_positions_at_report": [],
+  "spy": {
+    "start": 736.55,
+    "end": 738.49,
+    "return_pct": 0.2634,
+    "buy_hold_pnl": 0.2774
+  },
+  "vs_spy": -0.4262,
+  "since_inception": {
+    "start_date": "2026-12-07",
+    "start_equity": 100.0,
+    "pnl": 5.167,
+    "spy_buy_hold_pnl": 1.8958
+  },
+  "guardrail_rejections": {},
+  "news_blocked": [],
+  "halts": [],
+  "health_errors": [],
+  "log_integrity": "ok (5547 records)"
+}
