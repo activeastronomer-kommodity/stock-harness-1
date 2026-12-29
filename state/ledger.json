@@ -1,21 +1,7 @@
 {
-  "cash": 79.99925761,
-  "positions": {
-    "MP": {
-      "symbol": "MP",
-      "qty": 0.5753,
-      "entry_price": 43.44171,
-      "entry_time": "2026-12-29T09:47:01.357547-05:00",
-      "stop_price": 41.7040416,
-      "high_water": 44.594,
-      "trade_id": "T20261229-MP-31785a",
-      "entry_fees": 0.0,
-      "trail_active": false
-    }
-  },
-  "marks": {
-    "MP": 42.5361
-  },
+  "cash": 104.47393953,
+  "positions": {},
+  "marks": {},
   "day": {
     "date": "2026-12-29",
     "start_equity": 105.16697617,
@@ -436,6 +422,19 @@
       "fees": 0.000791,
       "net_pnl": -1.023899,
       "exit_reason": "stop_loss"
+    },
+    {
+      "trade_id": "T20261229-MP-31785a",
+      "symbol": "MP",
+      "qty": 0.5753,
+      "entry_price": 43.44171,
+      "entry_time": "2026-12-29T09:47:01.357547-05:00",
+      "exit_price": 42.543817,
+      "exit_time": "2026-12-29T15:45:01.388753-05:00",
+      "gross_pnl": -0.516558,
+      "fees": 0.000776,
+      "net_pnl": -0.517334,
+      "exit_reason": "eod_flatten"
     }
   ]
 }
