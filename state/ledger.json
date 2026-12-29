@@ -6,8 +6,8 @@
       "qty": 0.7773,
       "entry_price": 32.15607,
       "entry_time": "2026-12-29T09:45:05.427621-05:00",
-      "stop_price": 32.862727,
-      "high_water": 33.8791,
+      "stop_price": 33.324738,
+      "high_water": 34.3554,
       "trade_id": "T20261229-IONQ-1ad4d8",
       "entry_fees": 0.0,
       "trail_active": true
@@ -18,15 +18,15 @@
       "entry_price": 43.44171,
       "entry_time": "2026-12-29T09:47:01.357547-05:00",
       "stop_price": 41.7040416,
-      "high_water": 43.7193,
+      "high_water": 44.594,
       "trade_id": "T20261229-MP-31785a",
       "entry_fees": 0.0,
       "trail_active": false
     }
   },
   "marks": {
-    "IONQ": 33.8791,
-    "MP": 43.5745
+    "IONQ": 34.1187,
+    "MP": 44.594
   },
   "day": {
     "date": "2026-12-29",
