@@ -1,5 +1,5 @@
 {
-  "cash": 56.02818041,
+  "cash": 79.99925761,
   "positions": {
     "MP": {
       "symbol": "MP",
@@ -11,22 +11,10 @@
       "trade_id": "T20261229-MP-31785a",
       "entry_fees": 0.0,
       "trail_active": false
-    },
-    "IONQ": {
-      "symbol": "IONQ",
-      "qty": 0.7491,
-      "entry_price": 33.366675,
-      "entry_time": "2026-12-29T10:42:02.361577-05:00",
-      "stop_price": 32.032008,
-      "high_water": 33.3799,
-      "trade_id": "T20261229-IONQ-47e303",
-      "entry_fees": 0.0,
-      "trail_active": false
     }
   },
   "marks": {
-    "MP": 43.944,
-    "IONQ": 33.3799
+    "MP": 42.5361
   },
   "day": {
     "date": "2026-12-29",
@@ -435,6 +423,19 @@
       "fees": 0.000847,
       "net_pnl": 0.848196,
       "exit_reason": "trailing_stop"
+    },
+    {
+      "trade_id": "T20261229-IONQ-47e303",
+      "symbol": "IONQ",
+      "qty": 0.7491,
+      "entry_price": 33.366675,
+      "entry_time": "2026-12-29T10:42:02.361577-05:00",
+      "exit_price": 32.000892,
+      "exit_time": "2026-12-29T13:00:09.652960-05:00",
+      "gross_pnl": -1.023108,
+      "fees": 0.000791,
+      "net_pnl": -1.023899,
+      "exit_reason": "stop_loss"
     }
   ]
 }
