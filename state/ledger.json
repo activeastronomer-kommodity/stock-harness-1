@@ -1,21 +1,7 @@
 {
-  "cash": 81.7495978,
-  "positions": {
-    "RBRK": {
-      "symbol": "RBRK",
-      "qty": 0.1596,
-      "entry_price": 156.57825,
-      "entry_time": "2026-12-30T09:47:03.803512-05:00",
-      "stop_price": 161.669512,
-      "high_water": 166.6696,
-      "trade_id": "T20261230-RBRK-292a57",
-      "entry_fees": 0.0,
-      "trail_active": true
-    }
-  },
-  "marks": {
-    "RBRK": 161.9118
-  },
+  "cash": 107.91711165,
+  "positions": {},
+  "marks": {},
   "day": {
     "date": "2026-12-30",
     "start_equity": 104.47393953,
@@ -475,6 +461,19 @@
       "fees": 0.001023,
       "net_pnl": 0.910926,
       "exit_reason": "trailing_stop"
+    },
+    {
+      "trade_id": "T20261230-RBRK-292a57",
+      "symbol": "RBRK",
+      "qty": 0.1596,
+      "entry_price": 156.57825,
+      "entry_time": "2026-12-30T09:47:03.803512-05:00",
+      "exit_price": 163.961578,
+      "exit_time": "2026-12-30T15:45:02.121052-05:00",
+      "gross_pnl": 1.178379,
+      "fees": 0.000754,
+      "net_pnl": 1.177625,
+      "exit_reason": "eod_flatten"
     }
   ]
 }
