@@ -6,8 +6,8 @@
       "qty": 1.8248,
       "entry_price": 13.696845,
       "entry_time": "2026-12-30T09:45:04.417548-05:00",
-      "stop_price": 14.160157,
-      "high_water": 14.5981,
+      "stop_price": 14.203710000000001,
+      "high_water": 14.643,
       "trade_id": "T20261230-BB-664d24",
       "entry_fees": 0.0,
       "trail_active": true
@@ -17,8 +17,8 @@
       "qty": 0.6608,
       "entry_price": 37.828905,
       "entry_time": "2026-12-30T09:46:03.478444-05:00",
-      "stop_price": 39.627992,
-      "high_water": 40.8536,
+      "stop_price": 39.671642,
+      "high_water": 40.8986,
       "trade_id": "T20261230-S-3e4763",
       "entry_fees": 0.0,
       "trail_active": true
@@ -28,17 +28,17 @@
       "qty": 0.1596,
       "entry_price": 156.57825,
       "entry_time": "2026-12-30T09:47:03.803512-05:00",
-      "stop_price": 160.77847,
-      "high_water": 165.751,
+      "stop_price": 161.127185,
+      "high_water": 166.1105,
       "trade_id": "T20261230-RBRK-292a57",
       "entry_fees": 0.0,
       "trail_active": true
     }
   },
   "marks": {
-    "BB": 14.5981,
-    "S": 40.8536,
-    "RBRK": 165.4215
+    "BB": 14.613,
+    "S": 40.8986,
+    "RBRK": 165.5313
   },
   "day": {
     "date": "2026-12-30",
