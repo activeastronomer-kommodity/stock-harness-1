@@ -1,11 +1,49 @@
 {
-  "cash": 104.47393953,
-  "positions": {},
-  "marks": {},
+  "cash": 29.49270765,
+  "positions": {
+    "BB": {
+      "symbol": "BB",
+      "qty": 1.8248,
+      "entry_price": 13.696845,
+      "entry_time": "2026-12-30T09:45:04.417548-05:00",
+      "stop_price": 13.845392,
+      "high_water": 14.2736,
+      "trade_id": "T20261230-BB-664d24",
+      "entry_fees": 0.0,
+      "trail_active": true
+    },
+    "S": {
+      "symbol": "S",
+      "qty": 0.6608,
+      "entry_price": 37.828905,
+      "entry_time": "2026-12-30T09:46:03.478444-05:00",
+      "stop_price": 38.74956,
+      "high_water": 39.948,
+      "trade_id": "T20261230-S-3e4763",
+      "entry_fees": 0.0,
+      "trail_active": true
+    },
+    "RBRK": {
+      "symbol": "RBRK",
+      "qty": 0.1596,
+      "entry_price": 156.57825,
+      "entry_time": "2026-12-30T09:47:03.803512-05:00",
+      "stop_price": 158.076244,
+      "high_water": 162.9652,
+      "trade_id": "T20261230-RBRK-292a57",
+      "entry_fees": 0.0,
+      "trail_active": true
+    }
+  },
+  "marks": {
+    "BB": 14.2286,
+    "S": 39.8002,
+    "RBRK": 162.9652
+  },
   "day": {
     "date": "2026-12-30",
     "start_equity": 104.47393953,
-    "entries": 0,
+    "entries": 3,
     "halted": false,
     "spy_start": 736.38
   },
