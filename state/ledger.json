@@ -1,17 +1,6 @@
 {
-  "cash": 55.84466877,
+  "cash": 81.7495978,
   "positions": {
-    "BB": {
-      "symbol": "BB",
-      "qty": 1.8248,
-      "entry_price": 13.696845,
-      "entry_time": "2026-12-30T09:45:04.417548-05:00",
-      "stop_price": 14.203710000000001,
-      "high_water": 14.643,
-      "trade_id": "T20261230-BB-664d24",
-      "entry_fees": 0.0,
-      "trail_active": true
-    },
     "RBRK": {
       "symbol": "RBRK",
       "qty": 0.1596,
@@ -25,8 +14,7 @@
     }
   },
   "marks": {
-    "BB": 14.4353,
-    "RBRK": 164.9472
+    "RBRK": 161.9118
   },
   "day": {
     "date": "2026-12-30",
@@ -473,6 +461,19 @@
       "gross_pnl": 1.355463,
       "fees": 0.000842,
       "net_pnl": 1.354621,
+      "exit_reason": "trailing_stop"
+    },
+    {
+      "trade_id": "T20261230-BB-664d24",
+      "symbol": "BB",
+      "qty": 1.8248,
+      "entry_price": 13.696845,
+      "entry_time": "2026-12-30T09:45:04.417548-05:00",
+      "exit_price": 14.196598,
+      "exit_time": "2026-12-30T15:08:02.154167-05:00",
+      "gross_pnl": 0.911949,
+      "fees": 0.001023,
+      "net_pnl": 0.910926,
       "exit_reason": "trailing_stop"
     }
   ]
