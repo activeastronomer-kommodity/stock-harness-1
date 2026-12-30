@@ -28,17 +28,17 @@
       "qty": 0.1596,
       "entry_price": 156.57825,
       "entry_time": "2026-12-30T09:47:03.803512-05:00",
-      "stop_price": 158.076244,
-      "high_water": 162.9652,
+      "stop_price": 159.70244899999997,
+      "high_water": 164.6417,
       "trade_id": "T20261230-RBRK-292a57",
       "entry_fees": 0.0,
       "trail_active": true
     }
   },
   "marks": {
-    "BB": 14.2286,
-    "S": 39.8002,
-    "RBRK": 162.9652
+    "BB": 14.1338,
+    "S": 39.6105,
+    "RBRK": 164.6417
   },
   "day": {
     "date": "2026-12-30",
