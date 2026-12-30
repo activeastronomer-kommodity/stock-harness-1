@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-30",
+  "mode": "dry_run",
+  "trades": [
+    {
+      "trade_id": "T20261230-S-3e4763",
+      "symbol": "S",
+      "qty": 0.6608,
+      "entry_price": 37.828905,
+      "entry_time": "2026-12-30T09:46:03.478444-05:00",
+      "exit_price": 39.88015,
+      "exit_time": "2026-12-30T13:51:31.209673-05:00",
+      "gross_pnl": 1.355463,
+      "fees": 0.000842,
+      "net_pnl": 1.354621,
+      "exit_reason": "trailing_stop"
+    },
+    {
+      "trade_id": "T20261230-BB-664d24",
+      "symbol": "BB",
+      "qty": 1.8248,
+      "entry_price": 13.696845,
+      "entry_time": "2026-12-30T09:45:04.417548-05:00",
+      "exit_price": 14.196598,
+      "exit_time": "2026-12-30T15:08:02.154167-05:00",
+      "gross_pnl": 0.911949,
+      "fees": 0.001023,
+      "net_pnl": 0.910926,
+      "exit_reason": "trailing_stop"
+    },
+    {
+      "trade_id": "T20261230-RBRK-292a57",
+      "symbol": "RBRK",
+      "qty": 0.1596,
+      "entry_price": 156.57825,
+      "entry_time": "2026-12-30T09:47:03.803512-05:00",
+      "exit_price": 163.961578,
+      "exit_time": "2026-12-30T15:45:02.121052-05:00",
+      "gross_pnl": 1.178379,
+      "fees": 0.000754,
+      "net_pnl": 1.177625,
+      "exit_reason": "eod_flatten"
+    }
+  ],
+  "n_trades": 3,
+  "wins": 3,
+  "losses": 0,
+  "win_rate": 1.0,
+  "pnl_after_costs": 3.4432,
+  "costs": {
+    "fees": 0.0026,
+    "slippage": 0.0767,
+    "total": 0.0793
+  },
+  "start_equity": 104.47393953,
+  "end_equity": 107.9171,
+  "open_positions_at_report": [],
+  "spy": {
+    "start": 736.38,
+    "end": 730.305,
+    "return_pct": -0.825,
+    "buy_hold_pnl": -0.8619
+  },
+  "vs_spy": 4.3051,
+  "since_inception": {
+    "start_date": "2026-12-07",
+    "start_equity": 100.0,
+    "pnl": 7.9171,
+    "spy_buy_hold_pnl": 0.7665
+  },
+  "guardrail_rejections": {},
+  "news_blocked": [
+    "ABT",
+    "IONQ",
+    "PANW",
+    "PLTR",
+    "RBRK"
+  ],
+  "halts": [],
+  "health_errors": [],
+  "log_integrity": "ok (12430 records)"
+}
